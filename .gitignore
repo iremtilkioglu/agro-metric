@@ -1,0 +1,49 @@
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node.js
+node_modules/
+dist/
+.vite/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Raw and generated datasets
+data/raw/**
+data/processed/**
+
+# Logs
+*.log
+
+# IDE
+.idea/
+# Database backups and exports
+*.dump
+*.backup
+*.sql.gz
+*.sqlite
+*.sqlite3
+backups/
+exports/
+
+# Test artifacts
+coverage.xml
+.pytest_tmp/
+
+# Local credentials
+*.pem
+*.key
