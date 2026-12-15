@@ -1,0 +1,65 @@
+name: Agro Metric CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-tests:
+    name: Code Quality and Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: "5434"
+      POSTGRES_DB: agro_metric_test
+      POSTGRES_USER: agro_metric_test
+      POSTGRES_PASSWORD: local_test_only
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Check code quality
+        run: uv run ruff check backend scripts tests
+
+      - name: Start test database
+        run: docker compose -f compose.test.yaml up -d --wait database
+
+      - name: Initialize test database
+        run: bash scripts/db/init_test_db.sh
+
+      - name: Run automated tests
+        run: uv run pytest -m "not dataset" --strict-markers -q
+
+      - name: Show database logs on failure
+        if: failure()
+        run: docker compose -f compose.test.yaml logs database
+
+      - name: Clean up test environment
+        if: always()
+        run: docker compose -f compose.test.yaml down

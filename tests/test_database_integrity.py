@@ -184,3 +184,6 @@ def test_successful_etl_run(db_connection):
     ).fetchone()
 
     assert result[0] >= 1
+
+
+pytestmark = pytest.mark.dataset

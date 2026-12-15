@@ -151,3 +151,6 @@ def test_years(client):
 
     assert response.status_code == 200
     assert response.json() == list(range(2025, 2015, -1))
+
+
+pytestmark = pytest.mark.dataset

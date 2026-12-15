@@ -545,3 +545,6 @@ def test_production_trend_database_unavailable(client):
     assert response.json() == {
         "detail": "Database unavailable",
     }
+
+
+pytestmark = pytest.mark.dataset

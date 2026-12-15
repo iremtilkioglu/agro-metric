@@ -21,3 +21,7 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+markers = [
+    "integration: tests requiring the isolated synthetic database",
+    "dataset: tests requiring the complete agricultural dataset",
+]
