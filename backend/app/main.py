@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request, Response, status
 from psycopg import Error
 from psycopg_pool import PoolTimeout
 
+from backend.app.api.analytics import router as analytics_router
 from backend.app.api.metadata import router as metadata_router
 from backend.app.core.database import create_pool
 from backend.app.schemas.system import (
@@ -44,6 +45,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(metadata_router)
+app.include_router(analytics_router)
 
 
 @app.get(
