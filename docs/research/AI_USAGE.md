@@ -5,9 +5,9 @@
 
 - Project: Agro Metric
 - Target version: 1.0.0
-- Document version: 0.3
+- Document version: 0.4
 - Created: 2026-12-12
-- Last updated: 2026-12-14
+- Last updated: 2026-12-15
 - Status: Active
 - Development approach: AI-Assisted Engineering
 
@@ -358,6 +358,71 @@ and independent verification.
 - Evidence: 624,753 loaded observations; 81 valid database geometries; 810 exact land reconciliations; 58 tests passed and Ruff clean; benchmark output supplied by developer. The assistant inspected the uploaded documentation archive but did not access the local source code, raw datasets, database or GitHub repository directly during this revision.
 - Verification boundary: local results are not independent replication or proof of production readiness. AI-assisted code requires ongoing review, stronger isolation, source licensing checks and further testing. Frontend design remains a joint future decision. No runtime AI feature or paid AI API is implemented in V1.
 
+## 11.2 AI-009 - Analytics API development
+
+- Date: 2026-12-15.
+- AI contribution: Proposed analytical response schemas,
+  SQL queries, service functions, API routes, statistical
+  rules and automated regression tests.
+- Developer contribution: Applied implementation commands
+  locally, executed API requests and tests, inspected
+  responses and supplied terminal evidence.
+- Verification: Overview, land trends, production trends,
+  ranking and production map behavior were locally tested.
+- Limitation: AI-generated implementation and tests are
+  not independent evidence of statistical correctness.
+
+## 11.3 AI-010 - Isolated testing and CI
+
+- Date: 2026-12-15.
+- AI contribution: Proposed disposable test database
+  configuration, synthetic fixtures, pytest markers,
+  environment guards and GitHub Actions workflow.
+- Developer contribution: Created and initialized the
+  test environment, executed test groups, managed Git
+  branches and reviewed GitHub pull request checks.
+- Verification: Initial CI pull request passed.
+- Limitation: Synthetic fixtures represent selected
+  scenarios rather than the complete agricultural dataset.
+
+## 11.4 AI-011 - Spatial architecture and performance
+
+- Date: 2026-12-15.
+- AI contribution: Proposed geometry evaluation queries,
+  spatial response schemas, separate geometry and
+  analytical endpoints, and integration tests.
+- Developer contribution: Executed geometry experiments,
+  inspected HTTP responses and supplied measured results.
+- Evidence: 81 valid geometries, 140,803 original vertices,
+  2.666 MiB spatial response and 11.41 KiB analytical
+  response.
+- Limitation: Single-request local measurements do not
+  establish production performance or browser usability.
+
+## 11.5 AI-012 - Documentation and verification checkpoint
+
+- Date: 2026-12-15.
+- AI contribution: Drafted technical documentation updates
+  and six architecture decision records. Generated
+  guarded terminal scripts for local file modifications.
+- Developer contribution: Applied documentation changes,
+  checked Git differences and provided execution evidence.
+- Observed verification: 109 dataset tests and 52 unit
+  and isolated integration tests passed locally.
+- Ruff reported all checks passed.
+- The assistant proposed substantial implementation code
+  and technical decisions throughout this milestone.
+- The developer directed project scope, executed changes,
+  reviewed observable results and controlled repository
+  acceptance.
+- Independent expert code review has not been completed.
+- Remote CI for the spatial analytics branch remains
+  pending at this checkpoint.
+
+AI assistance remains a development workflow.
+No generative AI service is integrated into the
+application runtime.
+
 ## 15. Revision History
 
 | Version | Date | Description |
@@ -365,3 +430,4 @@ and independent verification.
 | 0.1 | 2026-12-12 | Initial AI-assisted development policy |
 | 0.2 | 2026-12-14 | Document AI-assisted ETL development and local verification boundary |
 | 0.3 | 2026-12-14 | Record AI-assisted database and API development and evidence boundary |
+| 0.4 | 2026-12-15 | Document AI-assisted analytics, spatial architecture, CI and verification |

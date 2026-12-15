@@ -1,4 +1,6 @@
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -83,3 +85,82 @@ class ProductionTrendResponse(BaseModel):
     year_start: int = Field(ge=2016, le=2025)
     year_end: int = Field(ge=2016, le=2025)
     data: list[ProductionTrendPoint]
+
+
+class ProvinceRankingItem(BaseModel):
+    rank: int = Field(ge=1, le=81)
+
+    province_code: str = Field(
+        pattern=r"^(0[1-9]|[1-7][0-9]|8[01])$",
+    )
+    province_name: str
+
+    production_tonnes: float = Field(ge=0)
+    production_share_pct: float | None = Field(ge=0, le=100)
+
+    value_status: Literal["REPORTED", "ZERO"]
+
+
+class ProvinceRankingResponse(BaseModel):
+    crop_code: str
+    crop_name: str
+    category_code: str
+
+    year: int = Field(ge=2016, le=2025)
+
+    indicator_code: str = "production"
+    unit_code: str = "t"
+
+    limit: int = Field(ge=1, le=81)
+    returned_count: int = Field(ge=0, le=81)
+
+    reported_production_tonnes: float | None = Field(ge=0)
+
+    reported_count: int = Field(ge=0, le=81)
+    zero_count: int = Field(ge=0, le=81)
+    missing_count: int = Field(ge=0, le=81)
+    absent_count: int = Field(ge=0, le=81)
+
+    provinces_with_numeric_data: int = Field(ge=0, le=81)
+    expected_province_count: int = Field(ge=1, le=81)
+
+    coverage_percentage: float = Field(ge=0, le=100)
+    is_complete_coverage: bool
+
+    data: list[ProvinceRankingItem]
+
+
+class ProductionMapItem(BaseModel):
+    province_code: str = Field(
+        pattern=r"^(0[1-9]|[1-7][0-9]|8[01])$",
+    )
+    province_name: str
+    production_tonnes: float | None = Field(ge=0)
+    production_share_pct: float | None = Field(ge=0, le=100)
+    rank: int | None = Field(ge=1, le=81)
+    value_status: Literal[
+        "REPORTED",
+        "ZERO",
+        "MISSING",
+        "ABSENT",
+    ]
+
+
+class ProductionMapResponse(BaseModel):
+    crop_code: str
+    crop_name: str
+    category_code: str
+    year: int = Field(ge=2016, le=2025)
+    indicator_code: str = "production"
+    unit_code: str = "t"
+    returned_count: int = Field(ge=0, le=81)
+    reported_production_tonnes: float | None = Field(ge=0)
+    reported_count: int = Field(ge=0, le=81)
+    zero_count: int = Field(ge=0, le=81)
+    missing_count: int = Field(ge=0, le=81)
+    absent_count: int = Field(ge=0, le=81)
+    provinces_with_numeric_data: int = Field(ge=0, le=81)
+    expected_province_count: int = Field(ge=1, le=81)
+    coverage_percentage: float = Field(ge=0, le=100)
+    is_complete_coverage: bool
+    data: list[ProductionMapItem]

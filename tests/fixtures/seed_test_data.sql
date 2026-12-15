@@ -83,7 +83,7 @@ SELECT
     'fruits',
     repeat('0', 64),
     1,
-    2020,
+    2019,
     2025
 FROM data_sources
 WHERE source_code = 'synthetic_test';
@@ -104,8 +104,8 @@ VALUES (
     '1.0.0',
     'SUCCESS',
     NOW(),
-    7,
-    7,
+    9,
+    9,
     0
 );
 
@@ -136,6 +136,8 @@ SELECT
     'Synthetic production fixture'
 FROM (
     VALUES
+        ('01', 2019, 100::NUMERIC, 'REPORTED'),
+        ('35', 2019, 100::NUMERIC, 'REPORTED'),
         ('35', 2020, 100::NUMERIC, 'REPORTED'),
         ('35', 2021, 120::NUMERIC, 'REPORTED'),
         ('35', 2022, 0::NUMERIC, 'ZERO'),

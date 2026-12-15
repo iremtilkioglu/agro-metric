@@ -665,6 +665,241 @@ Source registration uses SHA-256 and stable relative paths. Product identities a
 
 On 2026-12-14, run 1 loaded 624,753 observations in 11.83 seconds, with expected status counts and zero rejected records. SQL queries 001–004 implement annual numeric coverage, national agricultural land trend (decares divided by 10 for hectares; LAG for year-over-year change), exact five-component land reconciliation, and four initial query benchmarks. Land reconciliation passed 810/810; national land totals matched the earlier Python results. National crop production view sums only numeric reported values (including explicit zero) and exposes coverage; incomplete sums must not be labeled complete national totals. Yield ratios, hierarchy-aware aggregation and advanced statistics remain subject to methodology and testing. See the performance report for single-run measurements.
 
+## 12.3 Implemented analytics and spatial methods (2026-12-15)
+
+### Observation semantics
+
+The analytical engine distinguishes four observation
+states:
+
+| Status | Numeric value | Interpretation |
+|---|---|---|
+| REPORTED | Positive | Reported numeric observation |
+| ZERO | 0 | Explicit numeric zero |
+| MISSING | null | Existing observation without a numeric value |
+| ABSENT | null | Expected observation record does not exist |
+
+ABSENT is derived during analytical queries rather
+than stored as a source observation status.
+
+No missing-value imputation is performed.
+
+Missing values must not be interpreted as evidence
+of zero agricultural production.
+
+### Numeric data coverage
+
+For a selected crop, indicator, year and geography:
+
+    Numeric count = Reported count + Zero count
+
+    Expected count = Reported count + Zero count
+                     + Missing count + Absent count
+
+    Coverage (%) = Numeric count / Expected count * 100
+
+The national expected province count is 81.
+The provincial expected count is one.
+
+Complete coverage requires every expected province
+to have a numeric observation.
+
+Dataset-wide numeric coverage uses all stored
+observation records as its denominator.
+
+These two coverage measures describe different
+analytical scopes and must not be confused.
+
+### Reported production totals (MET-001)
+
+Production queries select the production indicator
+and metric tonne unit for a single crop.
+
+SQL SUM aggregates available numeric observations.
+
+Explicit zeros are included.
+Missing and absent observations are excluded.
+
+When no numeric observations exist, the total is null.
+
+A numeric total of zero is distinct from an
+unavailable total.
+
+Incomplete national sums are reported production
+totals rather than complete national estimates.
+
+### Total agricultural land
+
+Land trends use the published total_agricultural_area
+indicator in decares.
+
+National totals aggregate provincial observations
+of this indicator.
+
+Hectares are calculated explicitly:
+
+    Total hectares = Total decares / 10
+
+The analytical engine does not substitute summed
+crop areas for published total agricultural land.
+
+### Annual percentage change (MET-006)
+
+The implemented land and production trend APIs
+apply a conservative comparison policy.
+
+Annual percentage change is available only when:
+
+- Both consecutive years have complete numeric coverage.
+- The previous year's value is greater than zero.
+- Both values describe the same analytical scope.
+
+The first requested year returns null.
+
+Requested years are retained even when no numeric
+observations exist.
+
+A zero-to-positive transition has no percentage
+change value. No separate transition classification
+is currently returned by the API.
+
+Matched-province comparisons are not implemented.
+
+### Production share (MET-008)
+
+    Production share (%) =
+        Provincial production / Reported total * 100
+
+The denominator includes all numeric provincial
+production values for the selected crop and year.
+
+Ranking limits do not change the denominator.
+
+A zero denominator produces a null share.
+
+Missing and absent observations have null shares.
+
+Percentage shares are rounded to two decimal places.
+Rounded shares may not sum to exactly 100 percent.
+
+### Provincial competition ranking
+
+Provincial production ranking uses SQL RANK.
+
+Example:
+
+| Province | Production | Rank |
+|---|---:|---:|
+| A | 200 | 1 |
+| B | 100 | 2 |
+| C | 100 | 2 |
+| D | 50 | 4 |
+
+Equal production values receive equal ranks.
+
+Province code determines ordering within ties.
+A result limit may split a tied group.
+
+Explicit zeros participate in ranking.
+Missing and absent observations do not.
+
+### Geographic integration
+
+The spatial API returns stored MultiPolygon
+geometries in a GeoJSON FeatureCollection.
+
+The production-map API returns analytical records
+for registered provinces.
+
+Both endpoints use two-character province codes
+as their integration key.
+
+Geometry and analytical responses are separated.
+
+The frontend choropleth classification method,
+color scale and legend remain undecided.
+
+### Numerical precision
+
+Source values are parsed using Decimal and stored
+as PostgreSQL numeric values.
+
+Analytical calculations are performed in SQL.
+
+API response schemas serialize analytical values
+as floating-point numbers.
+
+Coverage, percentage shares and annual percentage
+changes are rounded to two decimal places.
+
+Stored source observations are not modified by
+response-level rounding.
+
+Exact decimal precision is not guaranteed after
+floating-point serialization.
+
+### Observed validation example
+
+Crop: Armut (pear).
+Reference year: 2025.
+
+| Metric | Result |
+|---|---:|
+| Expected provinces | 81 |
+| Reported positive observations | 78 |
+| Explicit zeros | 2 |
+| Missing observations | 1 |
+| Absent observations | 0 |
+| Numeric observations | 80 |
+| Reported production | 424,900 tonnes |
+| Numeric coverage | 98.77 percent |
+
+The ranking and production-map endpoints returned
+consistent numeric values, ranks and production shares.
+
+These results describe the current local snapshot.
+They are not independent verification against
+official published national totals.
+
+## 12.4 Analytical implementation status
+
+| Capability | Current status |
+|---|---|
+| MET-001 Production totals | Implemented |
+| MET-002 Total sown area | Not exposed through analytics API |
+| MET-003 Total harvested area | Not exposed through analytics API |
+| MET-004 Calculated crop yield | Pending |
+| MET-005 Weighted regional yield | Pending |
+| MET-006 Annual percentage change | Implemented with coverage conditions |
+| MET-007 Absolute change | Pending |
+| MET-008 Production share | Implemented |
+| MET-009 CAGR | Pending |
+| MET-010 Harvested-to-sown ratio | Pending |
+| MET-011 Arithmetic mean | Pending |
+| MET-012 Standard deviation | Pending |
+| MET-013 Coefficient of variation | Pending |
+| MET-014 Standardized anomaly score | Pending |
+| MET-015 Location quotient | Pending |
+| Total agricultural land trend | Implemented |
+| Numeric coverage | Implemented |
+| Provincial production ranking | Implemented |
+| Province geometry retrieval | Implemented |
+| Production map data | Implemented |
+| Interactive choropleth visualization | Pending |
+
+The original methodology scope remains a research
+and development roadmap.
+
+Planned indicators must not be presented as
+implemented application capabilities.
+
+Advanced indicators require separate validation
+of source definitions, compatible inputs and
+statistical assumptions.
+
+See the architecture decision records for the
+rationale and limitations of implemented methods.
+
 ## 17. Revision History
 
 | Version | Date | Description |
@@ -672,3 +907,4 @@ On 2026-12-14, run 1 loaded 624,753 observations in 11.83 seconds, with expected
 | 0.1 | 2026-12-12 | Initial analytical methodology and proposed indicators |
 | 0.2 | 2026-12-14 | Add implemented ETL, numeric coverage, reconciliation and repair methods |
 | 0.3 | 2026-12-14 | Record transactional COPY and implemented SQL methods |
+| 0.4 | 2026-12-15 | Document implemented analytics, coverage rules, ranking and spatial methods |

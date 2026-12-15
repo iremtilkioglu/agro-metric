@@ -9,6 +9,7 @@ from psycopg_pool import PoolTimeout
 
 from backend.app.api.analytics import router as analytics_router
 from backend.app.api.metadata import router as metadata_router
+from backend.app.api.spatial import router as spatial_router
 from backend.app.core.database import create_pool
 from backend.app.schemas.system import (
     ApiInfo,
@@ -46,6 +47,7 @@ app = FastAPI(
 )
 app.include_router(metadata_router)
 app.include_router(analytics_router)
+app.include_router(spatial_router)
 
 
 @app.get(

@@ -9,15 +9,20 @@ from psycopg_pool import PoolTimeout
 from backend.app.schemas.analytics import (
     AnalyticsOverviewResponse,
     LandTrendResponse,
+    ProductionMapResponse,
     ProductionTrendResponse,
+    ProvinceRankingResponse,
 )
 from backend.app.services.analytics import (
     CropNotFoundError,
+    InvalidRankingLimitError,
     InvalidYearRangeError,
     ProvinceNotFoundError,
     get_land_trend,
     get_overview,
+    get_production_map,
     get_production_trend,
+    get_province_ranking,
 )
 
 logger = logging.getLogger(__name__)
@@ -192,3 +197,121 @@ def get_analytics_production_trend(
             status_code=503,
             detail="Database unavailable",
         ) from error
+
+
+@router.get(
+    "/province-ranking",
+    response_model=ProvinceRankingResponse,
+    summary="Get provincial crop production rankings",
+    responses={
+        404: {"description": "Crop not found"},
+        422: {"description": "Invalid query parameters"},
+        503: {"description": "Database unavailable"},
+    },
+)
+def get_analytics_province_ranking(
+    request: Request,
+    crop_code: Annotated[
+        str,
+        Query(
+            min_length=1,
+            max_length=255,
+            description="Unique agricultural crop code",
+        ),
+    ],
+    year: Annotated[
+        int,
+        Query(ge=2016, le=2025),
+    ] = 2025,
+    limit: Annotated[
+        int,
+        Query(ge=1, le=81),
+    ] = 10,
+) -> ProvinceRankingResponse:
+    """Return ranked provinces and national production coverage."""
+
+    try:
+        return get_province_ranking(
+            pool=request.app.state.db_pool,
+            crop_code=crop_code,
+            year=year,
+            limit=limit,
+        )
+
+    except (
+        InvalidYearRangeError,
+        InvalidRankingLimitError,
+    ) as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=str(exc),
+        ) from exc
+
+    except CropNotFoundError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail=str(exc),
+        ) from exc
+
+    except (OperationalError, PoolTimeout) as exc:
+        logger.exception("Unable to fetch province ranking")
+
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable",
+        ) from exc
+
+
+@router.get(
+    "/production-map",
+    response_model=ProductionMapResponse,
+    summary="Get provincial production data for maps",
+    responses={
+        404: {"description": "Crop not found"},
+        422: {"description": "Invalid query parameters"},
+        503: {"description": "Database unavailable"},
+    },
+)
+def get_analytics_production_map(
+    request: Request,
+    crop_code: Annotated[
+        str,
+        Query(
+            min_length=1,
+            max_length=255,
+            description="Unique agricultural crop code",
+        ),
+    ],
+    year: Annotated[
+        int,
+        Query(ge=2016, le=2025),
+    ] = 2025,
+) -> ProductionMapResponse:
+    """Return map-ready production data for registered provinces."""
+
+    try:
+        return get_production_map(
+            pool=request.app.state.db_pool,
+            crop_code=crop_code,
+            year=year,
+        )
+
+    except InvalidYearRangeError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=str(exc),
+        ) from exc
+
+    except CropNotFoundError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail=str(exc),
+        ) from exc
+
+    except (OperationalError, PoolTimeout) as exc:
+        logger.exception("Unable to fetch production map")
+
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable",
+        ) from exc
