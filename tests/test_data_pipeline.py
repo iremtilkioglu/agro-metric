@@ -166,3 +166,6 @@ def test_geometry_repair_report():
     assert report["source_unchanged"] is True
     assert report["valid_geometries"] == 81
     assert report["invalid_geometries"] == 0
+
+
+pytestmark = pytest.mark.dataset
