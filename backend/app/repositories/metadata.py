@@ -36,6 +36,33 @@ def fetch_provinces(
         for row in rows
     ]
 
+def fetch_province_by_code(
+    pool: ConnectionPool,
+    province_code: str,
+) -> ProvinceResponse | None:
+    """Fetch a single province by its unique code."""
+
+    query = """
+        SELECT
+            province_code,
+            province_name
+        FROM provinces
+        WHERE province_code = %s
+    """
+
+    with (
+        pool.connection() as conn,
+        conn.cursor(row_factory=dict_row) as cursor,
+    ):
+        cursor.execute(query, (province_code,))
+        row = cursor.fetchone()
+
+    if row is None:
+        return None
+
+    return ProvinceResponse.model_validate(row)
+
+
 def fetch_crops(
     pool: ConnectionPool,
     category: str | None = None,
@@ -143,3 +170,37 @@ def fetch_years(pool: ConnectionPool) -> list[int]:
         ).fetchall()
 
     return [row[0] for row in rows]
+
+
+def fetch_crop_by_code(
+    pool: ConnectionPool,
+    crop_code: str,
+) -> CropResponse | None:
+    """Fetch a single crop by its unique code."""
+
+    query = """
+        SELECT
+            c.crop_code,
+            c.crop_name,
+            cc.category_code,
+            cc.category_name
+
+        FROM crops AS c
+
+        JOIN crop_categories AS cc
+            ON c.category_id = cc.category_id
+
+        WHERE c.crop_code = %s
+    """
+
+    with (
+        pool.connection() as conn,
+        conn.cursor(row_factory=dict_row) as cursor,
+    ):
+        cursor.execute(query, (crop_code,))
+        row = cursor.fetchone()
+
+    if row is None:
+        return None
+
+    return CropResponse.model_validate(row)
