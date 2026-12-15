@@ -4,7 +4,9 @@ from psycopg_pool import ConnectionPool
 from backend.app.repositories.analytics import (
     fetch_land_trend,
     fetch_overview,
+    fetch_production_map,
     fetch_production_trend,
+    fetch_province_ranking,
 )
 from backend.app.repositories.metadata import (
     fetch_crop_by_code,
@@ -13,7 +15,9 @@ from backend.app.repositories.metadata import (
 from backend.app.schemas.analytics import (
     AnalyticsOverviewResponse,
     LandTrendResponse,
+    ProductionMapResponse,
     ProductionTrendResponse,
+    ProvinceRankingResponse,
 )
 
 
@@ -137,4 +141,116 @@ def get_production_trend(
         year_start=year_start,
         year_end=year_end,
         data=data,
+    )
+
+
+class InvalidRankingLimitError(ValueError):
+    """Raised when the ranking limit is outside the supported range."""
+
+
+def get_province_ranking(
+    pool: ConnectionPool,
+    crop_code: str,
+    year: int,
+    limit: int = 10,
+) -> ProvinceRankingResponse:
+    """Return provincial production rankings for a selected crop."""
+
+    if not 2016 <= year <= 2025:
+        raise InvalidYearRangeError(
+            "Year must be within 2016-2025."
+        )
+
+    if not 1 <= limit <= 81:
+        raise InvalidRankingLimitError(
+            "Ranking limit must be between 1 and 81."
+        )
+
+    crop = fetch_crop_by_code(pool, crop_code)
+
+    if crop is None:
+        raise CropNotFoundError(
+            f"Crop not found: {crop_code}"
+        )
+
+    statistics, ranking = fetch_province_ranking(
+        pool=pool,
+        crop_code=crop_code,
+        year=year,
+        limit=limit,
+    )
+
+    return ProvinceRankingResponse(
+        crop_code=crop.crop_code,
+        crop_name=crop.crop_name,
+        category_code=crop.category_code,
+        year=year,
+        limit=limit,
+        returned_count=len(ranking),
+        reported_production_tonnes=(
+            statistics.reported_production_tonnes
+        ),
+        reported_count=statistics.reported_count,
+        zero_count=statistics.zero_count,
+        missing_count=statistics.missing_count,
+        absent_count=statistics.absent_count,
+        provinces_with_numeric_data=(
+            statistics.provinces_with_numeric_data
+        ),
+        expected_province_count=(
+            statistics.expected_province_count
+        ),
+        coverage_percentage=statistics.coverage_percentage,
+        is_complete_coverage=statistics.is_complete_coverage,
+        data=ranking,
+    )
+
+
+def get_production_map(
+    pool: ConnectionPool,
+    crop_code: str,
+    year: int,
+) -> ProductionMapResponse:
+    """Return provincial production data for map visualization."""
+
+    if not 2016 <= year <= 2025:
+        raise InvalidYearRangeError(
+            "Year must be within 2016-2025."
+        )
+
+    crop = fetch_crop_by_code(pool, crop_code)
+
+    if crop is None:
+        raise CropNotFoundError(
+            f"Crop not found: {crop_code}"
+        )
+
+    statistics, map_items = fetch_production_map(
+        pool=pool,
+        crop_code=crop_code,
+        year=year,
+    )
+
+    return ProductionMapResponse(
+        crop_code=crop.crop_code,
+        crop_name=crop.crop_name,
+        category_code=crop.category_code,
+        year=year,
+        returned_count=len(map_items),
+        reported_production_tonnes=(
+            statistics.reported_production_tonnes
+        ),
+        reported_count=statistics.reported_count,
+        zero_count=statistics.zero_count,
+        missing_count=statistics.missing_count,
+        absent_count=statistics.absent_count,
+        provinces_with_numeric_data=(
+            statistics.provinces_with_numeric_data
+        ),
+        expected_province_count=(
+            statistics.expected_province_count
+        ),
+        coverage_percentage=statistics.coverage_percentage,
+        is_complete_coverage=statistics.is_complete_coverage,
+        data=map_items,
     )

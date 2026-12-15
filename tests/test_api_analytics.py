@@ -548,3 +548,375 @@ def test_production_trend_database_unavailable(client):
 
 
 pytestmark = pytest.mark.dataset
+
+
+def test_province_ranking_default_response(client):
+    response = client.get(
+        f"{BASE_URL}/province-ranking",
+        params={"crop_code": PEAR_CROP_CODE},
+    )
+
+    assert response.status_code == 200
+
+    payload = response.json()
+
+    assert payload["crop_code"] == PEAR_CROP_CODE
+    assert payload["crop_name"] == "Armut"
+    assert payload["category_code"] == "fruits"
+    assert payload["year"] == 2025
+    assert payload["unit_code"] == "t"
+    assert payload["limit"] == 10
+    assert payload["returned_count"] == 10
+    assert len(payload["data"]) == 10
+
+
+def test_province_ranking_known_production_values(client):
+    response = client.get(
+        f"{BASE_URL}/province-ranking",
+        params={
+            "crop_code": PEAR_CROP_CODE,
+            "year": 2025,
+            "limit": 10,
+        },
+    )
+
+    assert response.status_code == 200
+
+    payload = response.json()
+    first = payload["data"][0]
+
+    assert payload["reported_production_tonnes"] == 424900
+    assert first["rank"] == 1
+    assert first["province_code"] == "16"
+    assert first["province_name"] == "Bursa"
+    assert first["production_tonnes"] == 207161
+    assert first["production_share_pct"] == 48.76
+
+
+def test_province_ranking_order_and_shares(client):
+    response = client.get(
+        f"{BASE_URL}/province-ranking",
+        params={
+            "crop_code": PEAR_CROP_CODE,
+            "year": 2025,
+            "limit": 81,
+        },
+    )
+
+    assert response.status_code == 200
+
+    payload = response.json()
+    data = payload["data"]
+    total = payload["reported_production_tonnes"]
+
+    assert len(data) == 80
+    assert payload["returned_count"] == 80
+    assert len({item["province_code"] for item in data}) == 80
+
+    for previous, current in pairwise(data):
+        assert previous["production_tonnes"] >= current["production_tonnes"]
+
+    for index, item in enumerate(data, start=1):
+        expected_rank = 1 + sum(
+            other["production_tonnes"] > item["production_tonnes"]
+            for other in data
+        )
+
+        assert item["rank"] == expected_rank
+        assert item["rank"] <= index
+        assert item["value_status"] in {"REPORTED", "ZERO"}
+
+        expected_share = round(
+            100 * item["production_tonnes"] / total, 2
+        )
+
+        assert item["production_share_pct"] == pytest.approx(
+            expected_share, abs=0.01, rel=0
+        )
+
+    assert sum(
+        item["production_tonnes"] for item in data
+    ) == pytest.approx(total, abs=0.01, rel=0)
+
+    zero_items = [
+        item for item in data
+        if item["value_status"] == "ZERO"
+    ]
+
+    assert len(zero_items) == 2
+
+    for item in zero_items:
+        assert item["production_tonnes"] == 0
+        assert item["production_share_pct"] == 0
+
+
+def test_province_ranking_coverage(client):
+    response = client.get(
+        f"{BASE_URL}/province-ranking",
+        params={"crop_code": PEAR_CROP_CODE},
+    )
+
+    assert response.status_code == 200
+
+    payload = response.json()
+
+    assert payload["reported_count"] == 78
+    assert payload["zero_count"] == 2
+    assert payload["missing_count"] == 1
+    assert payload["absent_count"] == 0
+    assert payload["provinces_with_numeric_data"] == 80
+    assert payload["expected_province_count"] == 81
+    assert payload["coverage_percentage"] == 98.77
+    assert payload["is_complete_coverage"] is False
+
+
+def test_province_ranking_limit_preserves_national_statistics(client):
+    responses = [
+        client.get(
+            f"{BASE_URL}/province-ranking",
+            params={
+                "crop_code": PEAR_CROP_CODE,
+                "year": 2025,
+                "limit": limit,
+            },
+        )
+        for limit in (1, 10, 81)
+    ]
+
+    assert all(
+        response.status_code == 200
+        for response in responses
+    )
+
+    first, top_ten, full = [
+        response.json() for response in responses
+    ]
+
+    assert first["returned_count"] == 1
+    assert top_ten["returned_count"] == 10
+    assert full["returned_count"] == 80
+
+    assert first["data"] == full["data"][:1]
+    assert top_ten["data"] == full["data"][:10]
+
+    for payload in (first, top_ten):
+        assert (
+            payload["reported_production_tonnes"]
+            == full["reported_production_tonnes"]
+        )
+        assert (
+            payload["coverage_percentage"]
+            == full["coverage_percentage"]
+        )
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {},
+        {"crop_code": ""},
+        {"crop_code": "x" * 256},
+        {"crop_code": PEAR_CROP_CODE, "year": 2015},
+        {"crop_code": PEAR_CROP_CODE, "year": 2026},
+        {"crop_code": PEAR_CROP_CODE, "limit": 0},
+        {"crop_code": PEAR_CROP_CODE, "limit": 82},
+    ],
+)
+def test_province_ranking_invalid_parameters(client, params):
+    response = client.get(
+        f"{BASE_URL}/province-ranking",
+        params=params,
+    )
+
+    assert response.status_code == 422
+
+
+def test_province_ranking_crop_not_found(client):
+    response = client.get(
+        f"{BASE_URL}/province-ranking",
+        params={"crop_code": "NONEXISTENT-CROP"},
+    )
+
+    assert response.status_code == 404
+
+
+def test_province_ranking_database_unavailable(client):
+    with patch(
+        "backend.app.api.analytics.get_province_ranking",
+        side_effect=OperationalError("Database unavailable"),
+    ):
+        response = client.get(
+            f"{BASE_URL}/province-ranking",
+            params={"crop_code": PEAR_CROP_CODE},
+        )
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Database unavailable"
+
+
+@pytest.fixture(scope="module")
+def production_map_payload(client):
+    response = client.get(
+        f"{BASE_URL}/production-map",
+        params={
+            "crop_code": "01.24.21.00.00.",
+            "year": 2025,
+        },
+    )
+
+    assert response.status_code == 200
+
+    return response.json()
+
+
+def test_production_map_metadata(production_map_payload):
+    payload = production_map_payload
+
+    assert payload["crop_code"] == "01.24.21.00.00."
+    assert payload["crop_name"] == "Armut"
+    assert payload["category_code"] == "fruits"
+    assert payload["year"] == 2025
+    assert payload["indicator_code"] == "production"
+    assert payload["unit_code"] == "t"
+
+
+def test_production_map_all_provinces(production_map_payload):
+    payload = production_map_payload
+
+    codes = [
+        item["province_code"]
+        for item in payload["data"]
+    ]
+
+    assert payload["returned_count"] == 81
+    assert len(codes) == 81
+    assert codes == [f"{i:02d}" for i in range(1, 82)]
+
+
+def test_production_map_coverage(production_map_payload):
+    payload = production_map_payload
+
+    assert payload["reported_production_tonnes"] == 424900
+    assert payload["reported_count"] == 78
+    assert payload["zero_count"] == 2
+    assert payload["missing_count"] == 1
+    assert payload["absent_count"] == 0
+    assert payload["provinces_with_numeric_data"] == 80
+    assert payload["expected_province_count"] == 81
+    assert payload["coverage_percentage"] == 98.77
+    assert payload["is_complete_coverage"] is False
+
+
+def test_production_map_value_statuses(production_map_payload):
+    items = {
+        item["province_code"]: item
+        for item in production_map_payload["data"]
+    }
+
+    missing = items["36"]
+
+    assert missing["province_name"] == "Kars"
+    assert missing["value_status"] == "MISSING"
+    assert missing["production_tonnes"] is None
+    assert missing["production_share_pct"] is None
+    assert missing["rank"] is None
+
+    for code in ("68", "71"):
+        item = items[code]
+
+        assert item["value_status"] == "ZERO"
+        assert item["production_tonnes"] == 0
+        assert item["production_share_pct"] == 0
+        assert item["rank"] == 79
+
+
+def test_production_map_ranking_consistency(
+    client,
+    production_map_payload,
+):
+    response = client.get(
+        f"{BASE_URL}/province-ranking",
+        params={
+            "crop_code": "01.24.21.00.00.",
+            "year": 2025,
+            "limit": 81,
+        },
+    )
+
+    assert response.status_code == 200
+
+    ranking = response.json()
+
+    numeric_items = {
+        item["province_code"]: item
+        for item in production_map_payload["data"]
+        if item["production_tonnes"] is not None
+    }
+
+    ranked_items = {
+        item["province_code"]: item
+        for item in ranking["data"]
+    }
+
+    assert numeric_items == ranked_items
+
+    for field in (
+        "reported_production_tonnes",
+        "reported_count",
+        "zero_count",
+        "missing_count",
+        "absent_count",
+        "provinces_with_numeric_data",
+        "expected_province_count",
+        "coverage_percentage",
+        "is_complete_coverage",
+    ):
+        assert production_map_payload[field] == ranking[field]
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {},
+        {"crop_code": ""},
+        {"crop_code": "x" * 256},
+        {
+            "crop_code": "01.24.21.00.00.",
+            "year": 2015,
+        },
+        {
+            "crop_code": "01.24.21.00.00.",
+            "year": 2026,
+        },
+    ],
+)
+def test_production_map_invalid_parameters(client, params):
+    response = client.get(
+        f"{BASE_URL}/production-map",
+        params=params,
+    )
+
+    assert response.status_code == 422
+
+
+def test_production_map_crop_not_found(client):
+    response = client.get(
+        f"{BASE_URL}/production-map",
+        params={"crop_code": "NONEXISTENT-CROP"},
+    )
+
+    assert response.status_code == 404
+
+
+def test_production_map_database_unavailable(client):
+    with patch(
+        "backend.app.api.analytics.get_production_map",
+        side_effect=OperationalError("Database unavailable"),
+    ):
+        response = client.get(
+            f"{BASE_URL}/production-map",
+            params={"crop_code": "01.24.21.00.00."},
+        )
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Database unavailable"

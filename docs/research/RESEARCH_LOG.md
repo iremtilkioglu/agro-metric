@@ -305,9 +305,9 @@ Next milestone at that point was relational/spatial schema implementation; see t
 
 ## 7. Technical Decision Register
 
-The following decisions are preliminary architecture
-decisions. Formal ADR documents will be created during
-the system design phase.
+The following register records architecture decisions
+and their implementation status. Formal ADR documents
+are maintained in docs/architecture/adr/.
 
 | ID | Decision | Rationale | Status |
 |---|---|---|---|
@@ -329,6 +329,12 @@ the system design phase.
 | TD-016 | Decimal numeric parsing | Preserve decimal input precision | Implemented |
 | TD-017 | Controlled geometry repair | Preserve raw source and record changes | Implemented |
 | TD-018 | Long-format observation rows | Consistent province-level analytics | Implemented |
+| TD-019 | Conservative annual change | Avoid misleading incomplete comparisons | Implemented |
+| TD-020 | SQL competition ranking | Consistent treatment of equal values | Implemented |
+| TD-021 | Isolated synthetic database | Reproducible integration testing | Implemented |
+| TD-022 | GitHub Actions CI | Automated quality verification | Implemented |
+| TD-023 | Separate spatial and analytical APIs | Reduce repeated geometry transfers | Implemented |
+| TD-024 | Original geometry resolution | Avoid additional simplification errors | Implemented |
 
 ## 8. Open Research Questions
 
@@ -393,6 +399,90 @@ Local Git was initialized on main. Ignore checks excluded .env, .venv and repres
 
 Additional implemented decisions: native ARM64 custom database image; fixed V1 natural key with NULL-aware uniqueness; first-load-only atomic COPY; read-only-by-default API pool (not a restricted database role); versioned metadata routes and typed response schemas. Remaining risks include source licensing, source revision policy, isolated test data, cross-source semantic verification and public deployment security.
 
+## 6.12 - Analytics, spatial and CI milestone (2026-12-15)
+
+The developer completed the analytics overview,
+agricultural land trend and crop production trend APIs.
+
+The repository was initialized remotely as a private
+GitHub repository. Feature branches and pull requests
+were introduced for incremental development.
+
+An isolated PostgreSQL/PostGIS test database was
+implemented on port 5434, with synthetic observations
+and geometries.
+
+GitHub Actions was configured to execute Ruff and
+unit/integration tests without original source datasets.
+The initial CI pull request passed and was merged.
+
+Provincial production ranking, spatial GeoJSON and
+production-map endpoints were subsequently implemented
+on the spatial analytics feature branch.
+
+### Observed implementation results
+
+| Metric | Result |
+|---|---:|
+| Application GET routes | 14 |
+| Unit tests | 22 |
+| Isolated integration tests | 30 |
+| Dataset regression tests | 109 |
+| Total locally passing tests | 161 |
+| Spatial features | 81 |
+| Original geometry vertices | 140,803 |
+| Spatial HTTP response | 2.666 MiB |
+| Production map HTTP response | 11.41 KiB |
+
+### Analytical findings
+
+The 2025 pear production query returned 424,900 tonnes
+of reported production with 98.77 percent numeric
+coverage.
+
+Kars contained a missing production value.
+Aksaray and Kirikkale contained explicit zero values.
+
+These observations demonstrate why missing and zero
+values must remain distinct in analytical responses.
+
+The official statistical meaning of missing MEDAS
+values remains an open research question.
+
+### Spatial findings
+
+Geometry simplification experiments reduced vertex
+counts and payload sizes while preserving individual
+geometry validity.
+
+Original stored geometries were retained because
+shared-boundary consistency and browser rendering
+performance have not yet been evaluated.
+
+Geometry and analytical responses were separated.
+
+### Documentation
+
+Six architecture decision records were created.
+API design, testing and performance documentation
+were updated with observed results and limitations.
+
+### Remaining work
+
+- Verify the spatial analytics branch through remote CI.
+- Complete frontend design and React implementation.
+- Evaluate mapping library and licensing requirements.
+- Implement browser interaction and end-to-end tests.
+- Investigate source licensing and statistical definitions.
+- Extend performance measurements.
+- Review API security and maintainability.
+
+All recorded implementation results are based on
+developer-provided local execution evidence.
+
+Independent source reconciliation and production
+readiness verification remain incomplete.
+
 ## 12. Revision History
 
 | Version | Date | Description |
@@ -400,3 +490,4 @@ Additional implemented decisions: native ARM64 custom database image; fixed V1 n
 | 0.1 | 2026-12-12 | Initial research log and technical decision register |
 | 0.2 | 2026-12-14 | Record 14 December implementation milestone and remaining research |
 | 0.3 | 2026-12-14 | Record database, backend and local Git milestone |
+| 0.4 | 2026-12-15 | Record analytics, spatial APIs, CI and ADR milestones |
