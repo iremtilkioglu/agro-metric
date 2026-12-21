@@ -1,0 +1,643 @@
+{
+  "navigation": {
+    "overview": "Genel Bakış",
+    "mapExplorer": "Harita Keşfi",
+    "production": "Üretim Analizi",
+    "land": "Tarım Alanları",
+    "methodology": "Veri ve Metodoloji",
+    "primary": "Ana navigasyon",
+    "skipToContent": "Ana içeriğe geç"
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "error": "Bir hata oluştu.",
+    "retry": "Tekrar dene",
+    "noData": "Veri bulunamadı.",
+    "language": "Dil",
+    "notFound": "Aradığınız sayfa bulunamadı.",
+    "backToHome": "Genel bakışa dön"
+  },
+  "noscript": {
+    "notice": "İnteraktif haritaları, grafikleri ve veri filtrelerini kullanmak için JavaScript'i etkinleştirin.",
+    "about": "Veri kapsamı ve kaynaklar",
+    "scope": "Agro Metric, Türkiye'nin 81 iline ait 2016–2025 dönemi tarımsal üretim ve tarım alanı verilerini incelemek için geliştirilmiş bağımsız bir analiz platformudur.",
+    "sources": "Tarımsal istatistikler TÜİK MEDAS, coğrafi sınırlar OpenStreetMap kaynaklıdır. Agro Metric resmî bir TÜİK platformu değildir.",
+    "limitations": "Eksik gözlemler sıfır değer olarak değerlendirilmez. Veri kapsamı ürün, il ve yıla göre değişebilir. Harita sınırları hukuki sınır tespiti amacıyla kullanılamaz.",
+    "navigation": "Analiz sayfaları",
+    "references": "Orijinal veri kaynakları"
+  },
+  "seo": {
+    "overview": {
+      "title": "Türkiye Tarımsal Veri Analizi",
+      "description": "Türkiye'nin 81 iline ait 2016–2025 dönemi tarımsal üretim ve tarım alanı verilerini inceleyin."
+    },
+    "mapExplorer": {
+      "title": "Tarımsal Üretim Haritası",
+      "description": "Türkiye'de tarımsal üretimin illere göre coğrafi dağılımını keşfedin."
+    },
+    "production": {
+      "title": "Tarımsal Üretim Analizi",
+      "description": "Bitkisel üretim verilerini ürün, il ve yıl bazında inceleyin ve karşılaştırın."
+    },
+    "land": {
+      "title": "Tarım Alanları Analizi",
+      "description": "Türkiye'nin tarım alanlarına ait yıllık değişimleri ulusal ve il düzeyinde inceleyin."
+    },
+    "methodology": {
+      "title": "Veri Kaynakları ve Metodoloji",
+      "description": "Agro Metric veri kaynaklarını, veri işleme yöntemlerini, hesaplama kurallarını ve veri kalitesi yaklaşımını inceleyin."
+    },
+    "notFound": {
+      "title": "Sayfa Bulunamadı",
+      "description": "Aradığınız Agro Metric sayfası bulunamadı."
+    }
+  },
+  "overview": {
+    "deferred": {
+      "production": "Üretim analizini yükle",
+      "map": "Üretim haritasını yükle",
+      "trend": "Üretim trendini yükle",
+      "ranking": "İl sıralamasını yükle"
+    },
+    "eyebrow": "TARIMSAL VERİ ZEKÂSI",
+    "title": "Türkiye'nin tarımsal görünümü",
+    "description": "Tarımsal üretimi, bölgesel farklılıkları ve yıllar içindeki değişimi resmî istatistiklerle keşfedin.",
+    "source": "Veri kaynağı: TÜİK",
+    "refreshError": "Veriler güncellenemedi. Son başarılı sorgunun sonuçları gösteriliyor.",
+    "metrics": {
+      "title": "Temel göstergeler",
+      "provinces": "İl kapsamı",
+      "provincesDescription": "Coğrafi veri kapsamı",
+      "crops": "Tarımsal ürün",
+      "cropsDescription": "{{count}} ürün kategorisi",
+      "observations": "Toplam gözlem",
+      "observationsDescription": "{{count}} farklı gösterge",
+      "period": "Veri dönemi",
+      "periodDescription": "{{count}} yıllık veri arşivi",
+      "periodUnavailable": "Veri dönemi bulunamadı."
+    },
+    "coverage": {
+      "title": "Genel veri seti kapsamı",
+      "description": "Tüm ürünler, iller, yıllar ve göstergelerdeki gözlemlerin dağılımı.",
+      "reported": "Bildirilen pozitif değer",
+      "zero": "Sıfır değer",
+      "missing": "Eksik değer",
+      "note": "{{count}} gözlem sayısal değer içeriyor. Kapsama oranı veri doğruluğunu değil, sayısal değeri bulunan gözlemlerin oranını ifade eder."
+    },
+    "hero": {
+      "eyebrow": "TARIMSAL VERİ ZEKÂSI",
+      "titleFirst": "Tarımın",
+      "titleSecond": "veri atlası.",
+      "description": "Coğrafya, üretim ve zaman. Türkiye'nin tarımsal verilerine yeni bir bakış.",
+      "action": "Analizi keşfet",
+      "signature": "TARIM / COĞRAFYA / İSTATİSTİK"
+    },
+    "dataset": {
+      "eyebrow": "01 / VERİ EVRENİ",
+      "description": "On yıllık tarımsal veri arşivi, il bazında üretim istatistikleri ve bölgesel analizler. Türkiye'nin tarımsal yapısını bütüncül bir perspektifle keşfedin."
+    },
+    "production": {
+      "eyebrow": "02 / ÜRETİM ANALİZİ",
+      "title": "Tarımsal üretimi keşfet.",
+      "description": "Ürünlerin Türkiye genelindeki üretim miktarlarını ve illere göre coğrafi dağılımını inceleyin."
+    }
+  },
+  "filters": {
+    "title": "Analiz filtreleri",
+    "category": "Ürün kategorisi",
+    "crop": "Tarımsal ürün",
+    "year": "Üretim yılı",
+    "noOptions": "Seçenek bulunamadı",
+    "categories": {
+      "cereals": "Tahıllar ve diğer bitkisel ürünler",
+      "fruits": "Meyveler, içecek ve baharat bitkileri",
+      "vegetables": "Sebzeler"
+    },
+    "reset": "Sıfırla",
+    "shortCategories": {
+      "cereals": "Tahıllar",
+      "fruits": "Meyveler",
+      "vegetables": "Sebzeler"
+    },
+    "searchCrop": "Ürün ara",
+    "searchPlaceholder": "Örn. zeytin",
+    "clearSearch": "Aramayı temizle",
+    "noSearchResults": "Eşleşen ürün bulunamadı.",
+    "resultCount": "{{count}} ürün"
+  },
+  "productionSummary": {
+    "title": "{{crop}} üretimi",
+    "context": "Türkiye geneli · {{year}}",
+    "tonnes": "ton",
+    "provinceUnit": "il",
+    "coverageDescription": "İl bazında sayısal veri kapsamı",
+    "metrics": {
+      "production": "Bildirilen üretim",
+      "provinces": "Sayısal veri bulunan il",
+      "coverage": "Veri kapsamı"
+    },
+    "partialCoverage": "{{count}} il için sayısal üretim verisi bulunmuyor. Bildirilen üretim miktarı eksik verileri içermiyor."
+  },
+  "methodology": {
+    "eyebrow": "VERİ ŞEFFAFLIĞI",
+    "description": "Agro Metric analizlerinin dayandığı veri setini, veri kapsamını ve gözlem durumlarını inceleyin.",
+    "report": {
+      "contents": "İçindekiler",
+      "sections": {
+        "inventory": {
+          "title": "Veri envanteri",
+          "description": "Kaynak dosyalar ve analitik veri tabanının kapsamı."
+        },
+        "sources": {
+          "title": "Veri kaynakları",
+          "description": "Verinin kökeni, kullanım koşulları ve kaynak atıfları."
+        },
+        "pipeline": {
+          "title": "Veri işleme hattı",
+          "description": "Ham veriden etkileşimli analize uzanan işlem zinciri."
+        },
+        "quality": {
+          "title": "Veri kalitesi",
+          "description": "Sayısal gözlemler ve eksik veri semantiği."
+        },
+        "calculations": {
+          "title": "Hesaplama yöntemleri",
+          "description": "Analitik göstergelerin formülleri ve geçerlilik koşulları."
+        },
+        "spatial": {
+          "title": "Mekânsal veri",
+          "description": "Coğrafi entegrasyon ve harita görselleştirme yöntemleri."
+        },
+        "limitations": {
+          "title": "Sınırlamalar",
+          "description": "Sonuçları yorumlarken dikkate alınması gereken koşullar."
+        }
+      },
+      "inventory": {
+        "observations": "Gözlem",
+        "provinces": "İl",
+        "crops": "Ürün",
+        "indicators": "Gösterge",
+        "caption": "V1 kaynak dosya envanteri",
+        "dataset": "Veri seti",
+        "provider": "Sağlayıcı",
+        "files": "Dosya",
+        "total": "Toplam kaynak dosya",
+        "note": "Kaynak envanteri 2016–2025 tarımsal verilerini ve il geometrilerini kapsar. Dosya sayıları teknik kaynak kaydından, üstteki istatistikler analitik API'den alınır.",
+        "datasets": {
+          "cereals": "Tahıllar ve diğer tarla bitkileri",
+          "fruits": "Meyveler, içecek ve baharat bitkileri",
+          "vegetables": "Sebzeler",
+          "land": "Tarım alanları",
+          "geometry": "İl sınırları"
+        }
+      },
+      "sources": {
+        "tuik": "2016–2025 yıllarına ait yıllık, il düzeyindeki bitkisel üretim ve tarım alanı istatistikleri TÜİK MEDAS üzerinden CSV olarak edinilmiştir.",
+        "osm": "Rodosto Technology aracılığıyla Geofabrik Türkiye verisinden elde edilen il geometrileri. OSM kaynak tarihi 26 Eylül 2026. Kaynak lisansı ODbL 1.0. © OpenStreetMap contributors.",
+        "visit": "Veri portalına git",
+        "license": "Atıf ve lisans koşulları",
+        "disclaimer": "TÜİK yeniden kullanım ve dağıtım koşullarının incelemesi tamamlanmamıştır. ODbL kapsamındaki türetilmiş veri tabanı yükümlülükleri ayrıca değerlendirilmelidir. Veri edinimi yayın izni anlamına gelmez."
+      },
+      "pipeline": {
+        "source": {
+          "title": "Ham kaynak veriler",
+          "description": "24 tarımsal CSV ve bir GeoJSON dosyası. Kaynak dosyalar değiştirilmeden saklanır ve SHA-256 parmak izleriyle kayıt altına alınır."
+        },
+        "etl": {
+          "title": "ETL ve doğrulama",
+          "description": "Pandas ile tablolar uzun formata dönüştürülür. İl kodları, ürünler, birimler ve gözlem durumları normalleştirilir. Sayısal ayrıştırmada Decimal kullanılır."
+        },
+        "database": {
+          "title": "PostgreSQL ve PostGIS",
+          "description": "Veriler Psycopg COPY ve transaction kullanılarak aktarılır. Sayısal değerler numeric tipinde, il geometrileri PostGIS üzerinde saklanır."
+        },
+        "api": {
+          "title": "Analitik API",
+          "description": "FastAPI ve SQL sorguları üretim, sıralama, yıllık değişim, veri kapsamı ve mekânsal verileri sunar."
+        },
+        "frontend": {
+          "title": "Etkileşimli analiz",
+          "description": "React ve TypeScript ile filtrelenebilir analizler, ECharts grafikleri, MapLibre haritaları ve CSV çıktıları oluşturulur."
+        }
+      },
+      "quality": {
+        "REPORTED": {
+          "title": "Raporlanan değer",
+          "description": "Kaynakta bulunan pozitif sayısal gözlem."
+        },
+        "ZERO": {
+          "title": "Gerçek sıfır",
+          "description": "Kaynakta açıkça sıfır olarak raporlanan sayısal değer."
+        },
+        "MISSING": {
+          "title": "Eksik değer",
+          "description": "Gözlem kaydı vardır ancak kullanılabilir sayısal değer yoktur."
+        },
+        "ABSENT": {
+          "title": "Bulunmayan gözlem",
+          "description": "Beklenen gözlem kaydı mevcut değildir. Bu durum analitik sorgularda türetilir."
+        },
+        "note": "Eksik değerler sıfıra dönüştürülmez. ABSENT durumu kaynak gözlemi olarak saklanmaz. Veri kapsamı, istatistiksel doğruluk veya güven düzeyi değildir."
+      },
+      "calculations": {
+        "coverage": {
+          "title": "Veri kapsamı",
+          "formula": "Kapsam (%) = Sayısal gözlem / İlgili gözlem sayısı × 100",
+          "description": "Veri seti kapsamında payda kayıtlı gözlem sayısıdır. İl bazlı analizlerde beklenen il sayısı kullanılır. Sıfırlar sayısal kapsama dahildir. Kapsam, veri doğruluğu ölçüsü değildir."
+        },
+        "production": {
+          "title": "Toplam üretim",
+          "formula": "P = Σ pᵢ",
+          "description": "Raporlanan sayısal üretim değerleri ton cinsinden toplanır. Eksik gözlemler sıfır kabul edilmez. Eksik kapsamlı toplamlar tam toplam olarak yorumlanmamalıdır."
+        },
+        "share": {
+          "title": "Üretim payı",
+          "formula": "Pay (%) = İl üretimi / Raporlanan ulusal üretim × 100",
+          "description": "Pay, aynı ürün ve yıl için raporlanan ulusal toplam üzerinden hesaplanır. Payda sıfırsa sonuç tanımsızdır. Eksik ulusal kapsam yorumlamayı sınırlar."
+        },
+        "annualChange": {
+          "title": "Yıllık değişim",
+          "formula": "Δ (%) = (Vₜ − Vₜ₋₁) / Vₜ₋₁ × 100",
+          "description": "Backend tarafından hesaplanır. Ardışık iki yılın kapsamı eksiksiz ve önceki yılın değeri sıfırdan farklı olmalıdır."
+        },
+        "absoluteChange": {
+          "title": "Mutlak dönem değişimi",
+          "formula": "Δ = Vson − Vilk",
+          "description": "Frontend tarafından seçilen dönemin başlangıç ve bitiş değerleriyle hesaplanır. Her iki uç yılın kapsamı eksiksiz olmalıdır."
+        },
+        "periodChange": {
+          "title": "Yüzdesel dönem değişimi",
+          "formula": "Δ (%) = (Vson − Vilk) / Vilk × 100",
+          "description": "Başlangıç ve bitiş değerleri karşılaştırılır. Başlangıç değeri pozitif olmalıdır. Bu gösterge yıllık bileşik büyüme oranı değildir."
+        },
+        "land": {
+          "title": "Tarım alanı ve birim dönüşümü",
+          "formula": "1 ha = 10 da = 10.000 m²",
+          "description": "Kaynakta raporlanan toplam tarım alanı kullanılır. Yıllık alanlar dönem boyunca toplanmaz. Beş arazi kategorisinin toplamı, 810 il-yıl grubunda ayrı toplam alan kaynağıyla eşleşmiştir."
+        },
+        "index": {
+          "title": "Göreceli değişim endeksi",
+          "formula": "Iₜ = Vₜ / V₀ × 100",
+          "description": "Frontend hesaplamasında başlangıç yılı 100 kabul edilir. Başlangıç değeri pozitif ve ilgili yılların kapsamı eksiksiz olmalıdır. Farklı büyüklükteki seriler göreceli olarak karşılaştırılabilir."
+        },
+        "ranking": {
+          "title": "İl sıralaması",
+          "formula": "SQL RANK() — 1, 2, 2, 4",
+          "description": "Sayısal üretim değerleri azalan sırada değerlendirilir. Eşit değerler aynı sırayı alır. Eksik ve bulunmayan gözlemler sıralamaya dahil edilmez."
+        }
+      },
+      "spatial": {
+        "geometry": {
+          "title": "İl geometrileri",
+          "description": "81 geçerli MultiPolygon geometrisi PostGIS üzerinde EPSG:4326 ile saklanır. İşlenen veri 140.803 köşe noktası içerir. Kaynak koordinat sistemi bağımsız olarak doğrulanmamıştır."
+        },
+        "integration": {
+          "title": "Coğrafi veri entegrasyonu",
+          "description": "Tarımsal gözlemler ve il geometrileri iki karakterli il kodları üzerinden eşleştirilir. Başlangıç sıfırları korunur."
+        },
+        "classification": {
+          "title": "Nicelik dilimi sınıflandırması",
+          "description": "Pozitif üretim değerleri en fazla beş renk sınıfına ayrılır. Tekrarlanan sınıf sınırları birleştirilir. Harita Keşfi'nde referans dönem boyunca ortak ölçek kullanılır."
+        },
+        "extrusion": {
+          "title": "Üç boyutlu üretim gösterimi",
+          "description": "Görsel yükseklik = üretim / referans maksimum × 180.000. Yükseklik üretim miktarını temsil eder; gerçek rakım veya arazi yüksekliği değildir."
+        }
+      },
+      "limitations": {
+        "coverage": "Veri kapsamı ürün, il ve yıla göre değişebilir. Eksik değerler tahmin edilmez veya doldurulmaz.",
+        "revisions": "Kaynak kurumun sonraki revizyonları ve ürün sınıflandırması değişiklikleri tarihsel karşılaştırmaları etkileyebilir.",
+        "geography": "OSM tabanlı sınırlar resmi idari veya kadastro sınırları değildir. Hukuki sınır belirlemede kullanılamaz.",
+        "causality": "Üretim ve alan değişimleri tek başına nedensellik kanıtı değildir.",
+        "prediction": "V1 tarihsel ve betimsel analiz sunar. Tahmin modeli ve iklim verisi içermez.",
+        "precision": "Veritabanında ondalık hassasiyet korunur. API ve arayüzde sayısal gösterim ve yuvarlama farkları oluşabilir.",
+        "validation": "Yapısal doğrulama ve otomatik testler, kaynak istatistiklerin bağımsız doğruluğunu garanti etmez.",
+        "independence": "Agro Metric bağımsız bir portföy projesidir; TÜİK veya diğer kaynak sağlayıcılarının resmi ürünü değildir."
+      }
+    }
+  },
+  "productionMap": {
+    "title": "Üretimin coğrafi dağılımı.",
+    "context": "{{crop}} · {{year}}",
+    "legend": "Üretim miktarı (ton)",
+    "classification": "Renk aralıkları seçili ürün ve yılın pozitif üretim değerlerine göre kantil yöntemiyle hesaplanır.",
+    "provinceDetails": "İl detayları",
+    "selectProvince": "İl seçin",
+    "selectPlaceholder": "Türkiye geneli",
+    "selectHint": "Üretim bilgilerini incelemek için haritadan veya listeden bir il seçin.",
+    "production": "Üretim miktarı",
+    "share": "Bildirilen toplam üretimdeki payı",
+    "rank": "Üretim sıralaması",
+    "dataStatus": "Veri durumu",
+    "tonnes": "ton",
+    "webglError": "Harita görüntülenemiyor. İl seçim listesinden verilere erişebilirsiniz.",
+    "status": {
+      "REPORTED": "Bildirilen değer",
+      "ZERO": "Sıfır üretim",
+      "MISSING": "Eksik veri",
+      "ABSENT": "Bulunmayan veri"
+    },
+    "eyebrow": "03 / COĞRAFİ ANALİZ",
+    "description": "Tarımsal üretimin illere göre dağılımını ve bölgesel farklılıklarını keşfedin.",
+    "year": "Üretim yılı",
+    "selectedProvince": "Seçili il",
+    "filtersTitle": "Harita filtreleri"
+  },
+  "productionTrend": {
+    "eyebrow": "04 / ZAMANSAL ANALİZ",
+    "title": "Üretimin yıllar içindeki değişimi.",
+    "description": "Tarımsal üretimin yıllar içindeki gelişimini ve dönemsel farklılıklarını keşfedin.",
+    "geography": "Coğrafi kapsam",
+    "national": "Türkiye geneli",
+    "production": "Bildirilen üretim",
+    "coverage": "Veri kapsamı",
+    "legend": "Bildirilen üretim miktarı (ton)",
+    "year": "Yıl",
+    "annualChange": "Yıllık değişim",
+    "viewTable": "Veri tablosunu görüntüle",
+    "noNumericData": "Seçilen ürün ve coğrafi kapsam için sayısal üretim verisi bulunmuyor.",
+    "coverageNotice": "Bazı yıllarda veri kapsamı eksiktir. Eksik değerler sıfır olarak değerlendirilmez. Yıllık değişim yalnızca karşılaştırılabilir kayıtlar için hesaplanır.",
+    "previousYear": "{{year}} yılına göre",
+    "peakProduction": "En yüksek bildirilen üretim",
+    "insightTitle": "Dönemsel değişim",
+    "insightIncrease": "{{year}} yılında bildirilen üretim, {{previousYear}} yılına göre {{change}} artmıştır.",
+    "insightDecrease": "{{year}} yılında bildirilen üretim, {{previousYear}} yılına göre {{change}} azalmıştır.",
+    "insightStable": "{{year}} yılında bildirilen üretim, bir önceki yıla göre değişmemiştir.",
+    "insightUnavailable": "Son yıl için karşılaştırılabilir yıllık değişim oranı hesaplanamamıştır. Veri kapsamı ve önceki yılın üretim değeri dikkate alınmalıdır."
+  },
+  "annualChange": {
+    "title": "Yıllık üretim değişimi",
+    "description": "Üretimin bir önceki yıla göre değişim yönünü ve büyüklüğünü inceleyin.",
+    "increase": "Artış",
+    "decrease": "Azalış",
+    "unavailable": "Yıllık değişim hesaplanamıyor",
+    "emptyDescription": "Seçilen ürün ve coğrafi kapsam için karşılaştırılabilir yıllık değişim oranı bulunmuyor.",
+    "methodology": "Yıllık değişim yalnızca tam veri kapsamına sahip ardışık yıllar ve sıfırdan farklı önceki yıl üretimi için hesaplanır. Boş sütunlar hesaplanamayan değişimleri gösterebilir; sıfır değişim ise veri tablosunda %0 olarak belirtilir."
+  },
+  "provinceRanking": {
+    "eyebrow": "05 / BÖLGESEL KARŞILAŞTIRMA",
+    "title": "Üretimde öne çıkan iller.",
+    "description": "Tarımsal üretimin iller arasındaki dağılımını karşılaştırın ve öne çıkan üretim merkezlerini keşfedin.",
+    "leader": "Lider üretici il",
+    "share": "Bildirilen üretimdeki payı",
+    "shareContext": "Türkiye genelinde",
+    "returnedCount": "{{count}} il",
+    "rank": "Sıra",
+    "province": "İl",
+    "noNumericData": "Seçilen ürün ve yıl için sayısal üretim verisi bulunmuyor.",
+    "methodologyTitle": "Sıralama ve üretim payı",
+    "methodology": "Sıralama sayısal üretim verisi bulunan illeri kapsar. Üretim payları yalnızca ilk 10 ilin değil, Türkiye genelinde bildirilen toplam üretimin üzerinden hesaplanır. Eşit üretim miktarları aynı sırayı alır.",
+    "coverageNotice": "{{count}} il için sayısal üretim verisi bulunmadığından sıralama mevcut kayıtlarla sınırlıdır."
+  },
+  "transparency": {
+    "eyebrow": "06 / VERİ ŞEFFAFLIĞI",
+    "title": "Verinin arkasındaki metodoloji.",
+    "description": "Her istatistiğin bir kaynağı, kapsamı ve hesaplama yöntemi vardır. Verileri nasıl işlediğimizi ve yorumladığımızı keşfedin.",
+    "source": {
+      "title": "Resmî veri kaynakları",
+      "description": "Analizler TÜİK tarafından yayımlanan tarımsal üretim istatistiklerine dayanır."
+    },
+    "integrity": {
+      "title": "Veri bütünlüğü",
+      "description": "Eksik değerler, bulunmayan kayıtlar ve sıfır üretim birbirinden ayrılır."
+    },
+    "geography": {
+      "title": "Coğrafi kapsam",
+      "description": "Türkiye'nin 81 ili, 2016–2025 dönemini kapsayan veri arşiviyle incelenir."
+    },
+    "calculation": {
+      "title": "Şeffaf hesaplamalar",
+      "description": "Üretim payları, yıllık değişimler ve veri kapsamı belgelenmiş yöntemlerle hesaplanır."
+    },
+    "disclaimer": "Agro Metric bağımsız bir veri analiz projesidir. TÜİK'in resmî uygulaması değildir.",
+    "link": "Veri ve metodolojiyi incele"
+  },
+  "footer": {
+    "tagline": "Tarım, coğrafya ve istatistik.",
+    "description": "Türkiye'nin tarımsal verilerini keşfetmek, karşılaştırmak ve anlamak için geliştirilen bağımsız bir analiz platformu.",
+    "navigationLabel": "Alt bilgi navigasyonu",
+    "explore": "Keşfet",
+    "resources": "Veri ve kaynaklar",
+    "turkstat": "TÜİK",
+    "period": "VERİ DÖNEMİ",
+    "pages": {
+      "overview": "Genel bakış",
+      "production": "Üretim analizi",
+      "land": "Tarım alanları",
+      "methodology": "Veri ve metodoloji",
+      "mapExplorer": "Harita"
+    }
+  },
+  "pageHeaders": {
+    "mapExplorer": {
+      "eyebrow": "COĞRAFİ VERİ ANALİZİ",
+      "description": "Türkiye'nin tarımsal üretimini coğrafi olarak keşfedin, illeri karşılaştırın ve bölgesel değişimleri inceleyin."
+    },
+    "production": {
+      "eyebrow": "İSTATİSTİKSEL ANALİZ",
+      "description": "Tarımsal üretimin yıllar içindeki değişimini, ürünler arasındaki farklılıkları ve bölgesel üretim eğilimlerini inceleyin."
+    },
+    "land": {
+      "eyebrow": "ARAZİ VE ALAN ANALİZİ",
+      "description": "Türkiye'nin tarım alanlarını, bölgesel dağılımını ve yıllar içindeki değişimini keşfedin."
+    }
+  },
+  "mapExplorer": {
+    "filtersTitle": "Analiz kontrolleri",
+    "reset": "Sıfırla",
+    "category": "Ürün kategorisi",
+    "workspace": "Coğrafi çalışma alanı",
+    "viewMode": "Harita görünümü",
+    "mode2d": "2D Harita",
+    "mode3d": "3D Üretim",
+    "legend": "Üretim dağılımı (ton)",
+    "selectedProvince": "Seçilen il",
+    "noSelection": "İl seçiniz",
+    "production": "Üretim miktarı",
+    "tonnes": "ton",
+    "share": "Üretim payı",
+    "rank": "Türkiye sıralaması",
+    "dataStatus": "Veri durumu",
+    "coverage": "Sayısal veri kapsamı",
+    "selectHint": "Haritadan veya il filtresinden bir il seçerek üretim istatistiklerini inceleyebilirsiniz.",
+    "extrusionNote": "3D yükseklikler ortak dönem maksimumuna göre üretim miktarıyla doğrusal orantılıdır. Gerçek arazi yüksekliğini göstermez.",
+    "status": {
+      "REPORTED": "Bildirilen veri",
+      "ZERO": "Sıfır üretim",
+      "MISSING": "Eksik veri",
+      "ABSENT": "Kayıt bulunmuyor"
+    },
+    "basemap": "Altlık harita",
+    "basemapUnavailable": "Altlık haritaya erişilemedi. Yerel harita gösteriliyor.",
+    "basemaps": {
+      "liberty": "Coğrafi",
+      "positron": "Sade",
+      "dark": "Koyu",
+      "local": "Agro Metric"
+    },
+    "periodScale": "Ortak dönem ölçeği: {{start}}–{{end}}",
+    "scaleDescription": "Renk sınıfları, dönem genelindeki pozitif il üretim değerlerinin dağılımına göre belirlenir.",
+    "referenceMaximum": "Referans maksimumu: {{value}} ton",
+    "timeline": {
+      "title": "Zaman çizelgesi",
+      "description": "Üretimin yıllar içindeki coğrafi değişimini keşfedin.",
+      "play": "Otomatik oynat",
+      "pause": "Duraklat",
+      "reset": "İlk yıla dön",
+      "year": "Üretim yılı",
+      "speed": "Oynatma hızı"
+    },
+    "layers": {
+      "title": "Katman ayarları",
+      "opacity": "Üretim katmanı opaklığı",
+      "borders": "İl sınırlarını göster",
+      "reset": "Varsayılan ayarlara dön"
+    },
+    "comparison": {
+      "select": "Karşılaştırılacak il",
+      "placeholder": "İkinci ili seçin",
+      "hint": "İki ilin üretim verilerini karşılaştırın.",
+      "title": "İller arası karşılaştırma",
+      "production": "Üretim miktarı (ton)",
+      "share": "Üretim payı",
+      "rank": "Türkiye sıralaması",
+      "status": "Veri durumu",
+      "difference": "Üretim farkı",
+      "differenceNote": "Birinci il eksi ikinci il",
+      "trend": "Yıllara göre üretim karşılaştırması",
+      "missingNote": "Eksik veriler sıfır olarak değerlendirilmez.",
+      "indicator": "Gösterge",
+      "year": "Yıl",
+      "table": "Yıllık üretim verileri",
+      "toggle": "İlleri karşılaştır",
+      "firstRequired": "Başlamak için yukarıdan bir il seçin.",
+      "submit": "Karşılaştır",
+      "close": "Karşılaştırmayı kapat"
+    },
+    "resetCamera": "Kamerayı sıfırla",
+    "export": {
+      "csv": "CSV indir"
+    }
+  },
+  "productionAnalysis": {
+    "filters": {
+      "title": "Analiz filtreleri",
+      "reset": "Sıfırla",
+      "primaryCrop": "Ana ürün",
+      "comparisonCrop": "Karşılaştırılacak ürün (isteğe bağlı)",
+      "removeComparison": "Karşılaştırmayı kaldır",
+      "geography": "Coğrafi kapsam",
+      "national": "Türkiye geneli",
+      "yearStart": "Başlangıç yılı",
+      "yearEnd": "Bitiş yılı",
+      "periodNote_one": "{{start}}–{{end}} · {{count}} yıllık analiz dönemi",
+      "periodNote_other": "{{start}}–{{end}} · {{count}} yıllık analiz dönemi"
+    },
+    "results": {
+      "tonnes": "ton",
+      "tonnesPerYear": "ton / yıl",
+      "total": "Dönem toplamı",
+      "average": "Yıllık ortalama",
+      "change": "Dönemsel değişim",
+      "peak": "Gözlemlenen zirve",
+      "coverage": "Tam veri kapsamı: {{complete}} / {{total}} yıl",
+      "incomplete": "Bazı yıllarda veri kapsamı eksiktir. Kesin dönem toplamı ve ortalama hesaplanamaz. Değişim için başlangıç ve bitiş verilerinin eksiksiz olması gerekir.",
+      "chartTitle": "Üretimin yıllara göre değişimi",
+      "chartDescription": "Seçili ürünlerin üretim eğilimlerini inceleyin.",
+      "chartMode": "Grafik ölçüm biçimi",
+      "modes": {
+        "tonnes": "Üretim miktarı",
+        "index": "Üretim endeksi"
+      },
+      "loading": "Grafik yükleniyor...",
+      "noData": "Bu analiz için yeterli sayısal veri bulunmuyor.",
+      "indexNote": "Başlangıç yılı = 100. Eksik kapsam veya sıfır başlangıç değeri varsa endeks hesaplanmaz.",
+      "tonnesNote": "Grafik raporlanmış üretim miktarlarını gösterir. Eksik sayısal değerler sıfır olarak değerlendirilmez."
+    },
+    "heatmap": {
+      "scope": "Türkiye geneli",
+      "title": "İllere göre üretim yoğunluğu",
+      "description": "Ana ürünün illere ve yıllara göre üretim dağılımını inceleyin. Bu bölüm coğrafi kapsam seçiminden bağımsızdır.",
+      "export": "CSV indir",
+      "tonnes": "ton",
+      "search": "İl adı veya kodu ara...",
+      "sortLabel": "İlleri sırala",
+      "sort": {
+        "name": "İl adına göre",
+        "production": "Raporlanan üretime göre",
+        "coverage": "Veri kapsamına göre"
+      },
+      "count": "{{visible}} / {{total}} il",
+      "province": "İl",
+      "total": "Raporlanan toplam",
+      "coverage": "Kapsam",
+      "partial": "Kısmi dönem toplamı",
+      "noResults": "Aramanıza uygun il bulunamadı.",
+      "status": {
+        "REPORTED": "Raporlanan üretim",
+        "ZERO": "Sıfır üretim",
+        "MISSING": "Eksik veri",
+        "ABSENT": "Kayıt yok"
+      },
+      "scaleNote": "Renk aralıkları seçili dönemdeki tüm pozitif üretim değerlerinin dağılımına göre hesaplanır. Bütün yıllar aynı ölçeği kullanır.",
+      "totalNote": "* Kısmi toplam yalnızca sayısal veri bulunan yılları içerir. Kapsam sütunu sayısal veri bulunan yıl sayısını gösterir. CSV dosyası filtrelenen illeri içerir."
+    }
+  },
+  "landAnalysis": {
+    "units": {
+      "ha": "Hektar (ha)",
+      "da": "Dekar (da)"
+    },
+    "filters": {
+      "title": "Analiz filtreleri",
+      "reset": "Sıfırla",
+      "geography": "Coğrafi kapsam",
+      "national": "Türkiye geneli",
+      "comparison": "Karşılaştırılacak il",
+      "noComparison": "Karşılaştırma yok",
+      "yearStart": "Başlangıç yılı",
+      "yearEnd": "Bitiş yılı",
+      "unit": "Ölçü birimi",
+      "periodNote_one": "{{start}}–{{end}} · {{count}} yıllık analiz dönemi",
+      "periodNote_other": "{{start}}–{{end}} · {{count}} yıllık analiz dönemi"
+    },
+    "results": {
+      "startArea": "Başlangıç alanı",
+      "endArea": "Son yıl alanı",
+      "netChange": "Net alan değişimi",
+      "percentChange": "Dönemsel değişim",
+      "coverage": "Eksiksiz veri kapsamı: {{complete}} / {{total}} yıl",
+      "incomplete": "Bazı yılların veri kapsamı eksiktir. Kesin alan ve değişim göstergeleri yalnızca gerekli veriler eksiksiz olduğunda hesaplanır.",
+      "trendTitle": "Tarım alanlarının değişimi",
+      "trendDescription": "Yıllara göre toplam tarım alanını ve göreceli değişimini inceleyin.",
+      "chartMode": "Grafik gösterim biçimi",
+      "modes": {
+        "area": "Toplam alan",
+        "index": "Alan endeksi"
+      },
+      "indexNote": "Başlangıç yılı 100 kabul edilir. Dikey eksen endeks değişimini göstermek için dinamik ölçeklenir. Eksik kapsamlı değerler gösterilmez.",
+      "areaNote": "Alan değerleri seçili ölçü biriminde gösterilir. Eksik kapsamlı yıllar grafikte boş bırakılır.",
+      "annualTitle": "Yıllık alan değişimi",
+      "annualDescription": "Bir önceki yıla göre tarım alanındaki yüzdesel değişim.",
+      "annualNote": "Değişim yalnızca karşılaştırılan iki yılın kapsamı eksiksiz ve önceki yılın alanı pozitif olduğunda hesaplanır."
+    },
+    "table": {
+      "title": "Yıllık tarım alanı verileri",
+      "description": "Yıllık alan değerlerini, değişimleri ve veri kapsamını inceleyin.",
+      "export": "CSV indir",
+      "year": "Yıl",
+      "area": "Alan",
+      "change": "Yıllık değişim",
+      "coverage": "İl kapsamı",
+      "status": "Veri durumu",
+      "complete": "Eksiksiz",
+      "incomplete": "Eksik kapsam",
+      "note": "Eksik kapsamlı alan değerleri raporlanan alanı temsil eder. CSV dosyası hektar ve dekar değerlerinin ikisini de içerir."
+    },
+    "methodology": {
+      "title": "Veriler nasıl yorumlanmalı?",
+      "description": "Tarım alanı yıllık bir alan göstergesidir; farklı yılların alanları birbirine eklenmez. Raporlanan alanın artması veya azalması tek başına arazi kullanım değişikliğinin nedenini açıklamaz. Veri kapsamı, verinin mevcudiyetini ifade eder; doğruluk garantisi değildir."
+    }
+  }
+}

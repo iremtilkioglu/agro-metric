@@ -1,0 +1,260 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--am-surface);
+  border: 1px solid var(--am-border);
+  border-radius: 8px;
+  padding: clamp(12px, 1.5vw, 20px);
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--am-border);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--am-brand);
+}
+
+.identity h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.identity p {
+  margin: 4px 0 0;
+  color: var(--am-text-muted);
+  font-size: 0.875rem;
+}
+
+.difference {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.difference span {
+  color: var(--am-text-muted);
+  font-size: 0.8125rem;
+}
+
+.difference strong {
+  color: var(--am-brand);
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.difference small {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.tableWrap {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--am-border);
+  text-align: end;
+  vertical-align: middle;
+}
+
+.table th:first-child {
+  text-align: start;
+}
+
+.table tbody th {
+  color: var(--am-text-muted);
+  font-weight: 400;
+}
+
+.table td {
+  color: var(--am-text);
+  font-weight: 500;
+}
+
+.first {
+  color: #34775B;
+}
+
+.second {
+  color: #437FA7;
+}
+
+.chartSection {
+  min-width: 0;
+}
+
+.chartSection h4 {
+  margin: 0 0 12px;
+  color: var(--am-brand);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.chart {
+  width: 100%;
+  height: 300px;
+}
+
+.note {
+  margin: 0;
+  color: var(--am-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.disclosure {
+  border-top: 1px solid var(--am-border);
+}
+
+.disclosure summary {
+  min-height: 44px;
+  padding: 14px 0;
+  color: var(--am-brand);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.disclosure summary:focus-visible {
+  outline: 2px solid var(--am-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1199px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .panel {
+    gap: 16px;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .difference {
+    flex-basis: 100%;
+  }
+
+  .chart {
+    height: 280px;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px 6px;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+.headerActions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background: var(--am-background);
+  color: var(--am-brand);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--am-brand-soft);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--am-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 599px) {
+  .headerActions {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .headerActions .difference {
+    flex: 1;
+  }
+}
+
+
+.exportButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background: var(--am-surface);
+  color: var(--am-brand);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.exportButton:hover {
+  background: var(--am-brand-soft);
+}
+
+.exportButton:focus-visible {
+  outline: 2px solid var(--am-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exportButton {
+    transition: none;
+  }
+}

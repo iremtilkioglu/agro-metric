@@ -1,0 +1,107 @@
+.header {
+  --page-accent: var(--am-parcel-forest);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding-block: clamp(16px, 3vw, 40px) 32px;
+  border-bottom: 1px solid var(--am-border);
+}
+
+.header[data-variant="geography"] {
+  --page-accent: var(--am-parcel-forest);
+}
+
+.header[data-variant="production"] {
+  --page-accent: var(--am-parcel-olive);
+}
+
+.header[data-variant="land"] {
+  --page-accent: var(--am-parcel-earth);
+}
+
+.header[data-variant="methodology"] {
+  --page-accent: var(--am-parcel-harvest);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.content h1 {
+  color: var(--am-brand);
+  font-family: var(--am-font-display);
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  max-width: 720px;
+  color: var(--am-text-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.illustration {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 12vw, 160px);
+  aspect-ratio: 1;
+  isolation: isolate;
+  color: var(--am-brand);
+}
+
+.illustration::before,
+.illustration::after {
+  position: absolute;
+  inset: 12%;
+  z-index: -1;
+  border: 1px solid var(--page-accent);
+  border-radius: 12px;
+  transform: rotate(-12deg);
+  content: "";
+}
+
+.illustration::after {
+  inset: 20%;
+  background: var(--am-brand-soft);
+  transform: rotate(8deg);
+}
+
+@media (max-width: 767px) {
+  .header {
+    gap: 16px;
+    padding-block: 8px 24px;
+  }
+
+  .content {
+    gap: 12px;
+  }
+
+  .illustration {
+    width: 64px;
+  }
+
+  .illustration svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 479px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .illustration {
+    display: none;
+  }
+}

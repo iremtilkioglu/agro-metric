@@ -1,10 +1,6 @@
-
-import logging
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Request
-from psycopg import Error
-from psycopg_pool import PoolTimeout
+from fastapi import APIRouter, Request
 
 from backend.app.repositories.metadata import (
     fetch_categories,
@@ -19,8 +15,6 @@ from backend.app.schemas.metadata import (
     IndicatorResponse,
     ProvinceResponse,
 )
-
-logger = logging.getLogger(__name__)
 
 router = APIRouter(
     prefix="/api/v1/metadata",
@@ -43,16 +37,8 @@ def get_provinces(
 ) -> list[ProvinceResponse]:
     """Return province metadata ordered by province code."""
 
-    try:
-        return fetch_provinces(request.app.state.db_pool)
+    return fetch_provinces(request.app.state.db_pool)
 
-    except (Error, PoolTimeout) as error:
-        logger.exception("Unable to fetch provinces")
-
-        raise HTTPException(
-            status_code=503,
-            detail="Database unavailable",
-        ) from error
 
 @router.get(
     "/crops",
@@ -70,23 +56,16 @@ def get_crops(
         "cereals",
         "fruits",
         "vegetables",
-    ] | None = None,
+    ]
+    | None = None,
 ) -> list[CropResponse]:
     """Return crops with optional category filtering."""
 
-    try:
-        return fetch_crops(
-            request.app.state.db_pool,
-            category,
-        )
+    return fetch_crops(
+        request.app.state.db_pool,
+        category,
+    )
 
-    except (Error, PoolTimeout) as error:
-        logger.exception("Unable to fetch crops")
-
-        raise HTTPException(
-            status_code=503,
-            detail="Database unavailable",
-        ) from error
 
 @router.get(
     "/categories",
@@ -99,16 +78,7 @@ def get_categories(
 ) -> list[CategoryResponse]:
     """Return agricultural crop categories."""
 
-    try:
-        return fetch_categories(request.app.state.db_pool)
-
-    except (Error, PoolTimeout) as error:
-        logger.exception("Unable to fetch categories")
-
-        raise HTTPException(
-            status_code=503,
-            detail="Database unavailable",
-        ) from error
+    return fetch_categories(request.app.state.db_pool)
 
 
 @router.get(
@@ -122,16 +92,7 @@ def get_indicators(
 ) -> list[IndicatorResponse]:
     """Return agricultural indicators and their units."""
 
-    try:
-        return fetch_indicators(request.app.state.db_pool)
-
-    except (Error, PoolTimeout) as error:
-        logger.exception("Unable to fetch indicators")
-
-        raise HTTPException(
-            status_code=503,
-            detail="Database unavailable",
-        ) from error
+    return fetch_indicators(request.app.state.db_pool)
 
 
 @router.get(
@@ -143,13 +104,4 @@ def get_indicators(
 def get_years(request: Request) -> list[int]:
     """Return available agricultural observation years."""
 
-    try:
-        return fetch_years(request.app.state.db_pool)
-
-    except (Error, PoolTimeout) as error:
-        logger.exception("Unable to fetch years")
-
-        raise HTTPException(
-            status_code=503,
-            detail="Database unavailable",
-        ) from error
+    return fetch_years(request.app.state.db_pool)

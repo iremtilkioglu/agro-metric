@@ -1,0 +1,235 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--am-border);
+  border-radius: var(--am-radius-panel);
+  background: var(--am-surface);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header h2 {
+  color: var(--am-brand);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1.5fr)
+    minmax(0, 0.65fr)
+    minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field label {
+  color: var(--am-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background: var(--am-surface);
+  color: var(--am-text);
+  font: inherit;
+}
+
+.reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--am-brand);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: var(--am-brand-soft);
+}
+
+@media (max-width: 1023px) {
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* GIS studio sidebar */
+
+.panel {
+  gap: 24px;
+  padding: 20px 16px;
+  border: 0;
+  border-radius: 0;
+}
+
+.header {
+  gap: 8px;
+}
+
+.header h2 {
+  font-family: var(--am-font-body);
+  font-size: 0.9375rem;
+}
+
+.reset {
+  padding-inline: 8px;
+  font-size: 0.75rem;
+}
+
+.controls {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--am-border);
+}
+
+.comparisonHint {
+  margin: 0;
+  color: var(--am-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.comparisonToggle,
+.comparisonSubmit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--am-border);
+  border-radius: var(--am-radius-control);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.comparisonToggle {
+  background: var(--am-brand-soft);
+  color: var(--am-brand);
+}
+
+.comparisonToggle span {
+  flex: 1;
+  text-align: start;
+}
+
+.comparisonToggle svg {
+  flex-shrink: 0;
+}
+
+.comparisonToggle[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+
+.comparisonPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.comparisonPanel[hidden] {
+  display: none;
+}
+
+.comparisonSubmit {
+  background: var(--am-brand);
+  color: var(--am-surface);
+}
+
+.comparisonSubmit:disabled,
+.field select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Consistent form controls */
+
+.field {
+  gap: var(--am-space-1);
+}
+
+.field label {
+  font-size: 0.8125rem;
+}
+
+.field select {
+  appearance: none;
+  min-height: calc(var(--am-control-min) + 2px);
+  padding: 8px 44px 8px 12px;
+  border-radius: var(--am-radius-control);
+  background-color: var(--am-background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2353645C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 18px;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 767px) {
+  .field select {
+    font-size: 1rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .field select {
+    appearance: auto;
+    background-image: none;
+  }
+}

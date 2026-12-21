@@ -1,0 +1,17 @@
+.chart {
+  width: 100%;
+  min-width: 0;
+  height: clamp(300px, 32vw, 440px);
+}
+
+@media (max-width: 767px) {
+  .chart {
+    height: 320px;
+  }
+}
+
+@media (max-width: 479px) {
+  .chart {
+    height: 300px;
+  }
+}

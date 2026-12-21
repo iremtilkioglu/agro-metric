@@ -1,0 +1,99 @@
+/* Agro Metric — Design tokens */
+
+:root {
+  /* Brand */
+  --am-brand: #174C38;
+  --am-brand-hover: #103D2C;
+  --am-brand-secondary: #34775B;
+  --am-brand-soft: #E2EDE0;
+  --am-sage: #A8BEA7;
+  --am-sand: #D9C9AA;
+
+  /* Surfaces and text */
+  --am-background: #F5F6F2;
+  --am-surface: #FFFFFF;
+  --am-border: #DEE4DE;
+  --am-text: #202D29;
+  --am-text-muted: #53645C;
+
+  /* Editorial surfaces */
+  --am-editorial-cream: #FAF9F4;
+  --am-editorial-stone: #F0F1E9;
+  --am-editorial-mineral: #F7F8F4;
+  --am-editorial-mist: #E9EEE7;
+
+  /* Decorative parcel accents */
+  --am-parcel-forest: #34775B;
+  --am-parcel-olive: #A6B68C;
+  --am-parcel-harvest: #C9B87A;
+  --am-parcel-earth: #BB7955;
+
+  /* Editorial layout */
+  --am-content-max-width: 1280px;
+  --am-section-space: clamp(48px, 6vw, 96px);
+  --am-content-gap: clamp(24px, 3vw, 40px);
+
+  /* Data visualization */
+  --am-chart-green: #34775B;
+  --am-chart-blue: #437FA7;
+  --am-chart-yellow: #DDB64C;
+  --am-chart-terracotta: #BB7955;
+  --am-chart-gray: #818B94;
+
+  /* Sequential map palette */
+  --am-map-1: #D1E3CF;
+  --am-map-2: #A8CBA5;
+  --am-map-3: #79AE80;
+  --am-map-4: #46885C;
+  --am-map-5: #174C38;
+
+  /* Observation semantics */
+  --am-zero: #E2EDE0;
+  --am-missing: #EEE5D5;
+  --am-missing-pattern: #AA8B50;
+  --am-missing-text: #79551E;
+  --am-absent: #D8DCDE;
+  --am-absent-text: #535D65;
+
+  /* Feedback and accessibility */
+  --am-error: #A33132;
+  --am-error-background: #FAEDEC;
+  --am-focus: #2457B7;
+
+  /* Typography */
+  --am-font-display: "Source Serif 4", Georgia, serif;
+  --am-font-body: "IBM Plex Sans", Arial, sans-serif;
+  --am-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Spacing */
+  --am-space-1: 4px;
+  --am-space-2: 8px;
+  --am-space-3: 12px;
+  --am-space-4: 16px;
+  --am-space-5: 20px;
+  --am-space-6: 24px;
+  --am-space-8: 32px;
+  --am-space-10: 40px;
+  --am-space-12: 48px;
+  --am-space-16: 64px;
+
+  /* Border radius */
+  --am-radius-tag: 4px;
+  --am-radius-control: 6px;
+  --am-radius-panel: 8px;
+
+  /* Interaction */
+  --am-control-min: 44px;
+  --am-transition-fast: 150ms;
+  --am-transition-panel: 250ms;
+  --am-transition-data: 300ms;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --am-transition-fast: 0ms;
+    --am-transition-panel: 0ms;
+    --am-transition-data: 0ms;
+  }
+}

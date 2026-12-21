@@ -1,6 +1,6 @@
 # Agro Metric — Testing and Verification Report
 
-Updated: 2026-12-15 | Initial baseline: 2026-12-14 | Local ARM64 development
+Updated: 2026-12-21 | Initial baseline: 2026-12-14 | Local ARM64 development
 
 ## Initial baseline results - 2026-12-14
 
@@ -179,7 +179,7 @@ local verification; its remote CI run is pending.
 Dataset tests are intentionally excluded from CI
 because the original datasets are not distributed.
 
-### Current limitations
+### Historical limitations — 2026-12-15
 
 - Statement and branch coverage have not been measured.
 - Browser end-to-end tests are not implemented.
@@ -194,3 +194,230 @@ because the original datasets are not distributed.
 - Independent source reconciliation and code review
   remain incomplete.
 - Automated branch protection is not enforced.
+
+## 2026-12-21 verification checkpoint
+
+### Current test architecture
+
+| Suite | Tool | Environment |
+|---|---|---|
+| Backend unit | pytest | Python environment |
+| Backend isolated integration | pytest | Synthetic PostgreSQL/PostGIS |
+| Backend dataset regression | pytest | Original development snapshot |
+| Frontend unit | Vitest | Local test environment |
+| Frontend integration | Vitest | Live API and populated development database |
+| Browser end-to-end | Playwright | Chromium, Vite and live API |
+| Production smoke checks | HTTP and Chromium | Docker production environment |
+| Static analysis | Ruff, ESLint, TypeScript | Source code |
+| Build verification | Vite and Docker | Generated application artifacts |
+
+### Staged verification results
+
+| Verification group | Latest staged result |
+|---|---|
+| Backend non-dataset tests | 90 passed |
+| Backend dataset tests | 109 passed |
+| Frontend integration tests | 31 passed |
+| SEO unit tests | 33 passed |
+| Deferred rendering browser tests | 6 passed |
+| Generated HTML verification | 12 documents verified |
+| HTTP routing verification | 11 checks passed |
+| Structured-data browser lifecycle | 4 route checks passed |
+| JavaScript-disabled localized pages | 10 routes passed |
+| JavaScript-disabled 404 | Passed |
+| Production database restoration | Passed |
+| Production API readiness | Passed |
+
+These results were collected during separate development
+checkpoints. Some groups are subsets of larger suites.
+
+Do not sum these values as a consolidated test count.
+
+Final complete regression results will be recorded after
+the delivery verification run.
+
+### Backend security regression
+
+Additional backend verification covers:
+
+- Restricted database reader permissions.
+- Database resource policies.
+- Safe operational error responses.
+- Readiness behavior during simulated database failures.
+- Preservation of analytical behavior after security changes.
+
+### Frontend unit verification
+
+Frontend unit tests cover:
+
+- URL filter parsing and normalization.
+- Category and crop selection.
+- Year-range and comparison policies.
+- Production and land analytical transformations.
+- Numeric and missing-value semantics.
+- Geographic classification scales.
+- CSV serialization and formula safeguards.
+- Public site origin validation.
+- Localized sitemap generation.
+- JSON-LD structured-data generation.
+
+### Frontend API integration
+
+The integration suite uses the populated local development
+database through the running FastAPI service.
+
+Tests verify selected production and land series,
+geometry identifiers, ranking consistency, classification
+behavior and analytical transformations.
+
+The suite does not exhaustively test every crop,
+province and year combination.
+
+### Browser end-to-end verification
+
+Playwright tests exercise:
+
+- Application navigation.
+- Turkish and English language switching.
+- Preservation of supported URL filters.
+- Responsive mobile layouts.
+- Loading, error and retry behavior.
+- Production and land CSV exports.
+- Deferred visualization activation.
+- Keyboard interaction and focus behavior.
+
+Chromium verification does not establish complete
+cross-browser or assistive-technology compatibility.
+
+### Production verification
+
+Local production checks include:
+
+- Database restoration and reference counts.
+- Backend readiness.
+- Container and network isolation.
+- Nginx configuration validation.
+- HTTP security headers.
+- API rate limiting.
+- Compressed geographic responses.
+- Browser Content Security Policy compatibility.
+- Localized static metadata.
+- HTTP status and redirect behavior.
+- JavaScript-disabled alternative content.
+
+Several production and SEO checks were executed as
+ad hoc terminal scripts rather than persistent test files.
+
+### Reproduce backend verification
+
+From the repository root:
+
+```bash
+uv sync --locked
+uv run ruff check backend scripts tests
+
+docker compose -f compose.test.yaml down
+docker compose -f compose.test.yaml up -d --wait database
+bash scripts/db/init_test_db.sh
+```
+
+Run isolated tests:
+
+```bash
+DB_HOST=127.0.0.1 DB_PORT=5434 POSTGRES_DB=agro_metric_test POSTGRES_USER=agro_metric_test POSTGRES_PASSWORD=local_test_only API_DB_USER=agro_metric_reader API_DB_PASSWORD=local_test_reader_only uv run pytest -m "not dataset" --strict-markers -q
+```
+
+Remove the disposable test environment:
+
+```bash
+docker compose -f compose.test.yaml down
+```
+
+With the original development database and required artifacts:
+
+```bash
+uv run pytest -m dataset --strict-markers -q
+```
+
+### Reproduce frontend verification
+
+From the frontend directory:
+
+```bash
+npm ci
+npm run lint
+npm run test
+npm run build
+```
+
+With the populated development database and FastAPI running
+on port 8000:
+
+```bash
+npm run check:api
+npm run test:integration
+npx playwright install chromium
+npm run test:e2e
+```
+
+### Continuous integration scope
+
+The existing GitHub Actions workflow verifies backend
+quality and isolated integration behavior.
+
+A separate frontend CI job is configured to execute
+ESLint, Vitest, TypeScript checks and the Vite build.
+
+Remote verification of the expanded workflow is pending.
+
+Original-dataset integration and browser suites currently
+require local data and are not part of the existing CI workflow.
+
+### Remaining verification limitations
+
+- Final consolidated local regression passed on 2026-12-21.
+- Statement and branch coverage percentages are not measured.
+- Full independent statistical reconciliation is incomplete.
+- Independent security and code review are incomplete.
+- Real assistive-technology testing remains incomplete.
+- Public hosting, TLS and concurrent workload checks are pending.
+- External structured-data validation is pending.
+- Some production checks require persistent automation.
+- Clean-host installation and backup recovery need verification.
+- Automated branch protection is not enforced.
+
+## Final consolidated verification — 2026-12-21
+
+| Test suite | Passed | Failed | Duration |
+|---|---:|---:|---:|
+| Backend unit and isolated integration | 90 | 0 | 1.18 s |
+| Backend dataset regression | 109 | 0 | 1.29 s |
+| Frontend unit | 284 | 0 | 0.243 s |
+| Frontend API integration | 31 | 0 | 0.299 s |
+| Playwright Chromium E2E | 33 | 0 | 33.7 s |
+| Total | 547 | 0 | 36.712 s |
+
+Durations exclude dependency installation, database setup
+and application build time.
+
+Additional verification:
+
+- Ruff and ESLint passed.
+- Generated TypeScript API contracts match OpenAPI.
+- TypeScript compilation and Vite production build passed.
+- All 19 local production HTTP checks passed.
+- All ten localized pages returned the expected metadata.
+- Production health and database readiness passed.
+- Production overview retained all 624,753 observations.
+- Isolated test database cleanup completed successfully.
+
+The subsequent favicon-only correction passed the production
+frontend rebuild, Nginx validation, SVG response, legacy
+redirect and Turkish/English HTML reference checks.
+
+The complete automated suite was executed before that
+static-asset correction. Targeted verification was performed
+after the correction.
+
+Remote CI, independent review and public deployment
+verification remain outstanding.

@@ -1,0 +1,43 @@
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--am-space-3);
+  color: var(--am-brand-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.parcelSignature {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 26px;
+  height: 24px;
+}
+
+.parcelSignature span {
+  position: absolute;
+  display: block;
+  width: 10px;
+  height: 10px;
+  transform: rotate(-12deg);
+}
+
+.parcelSignature span:nth-child(1) {
+  top: 3px;
+  left: 0;
+  background: var(--am-parcel-forest);
+}
+
+.parcelSignature span:nth-child(2) {
+  top: 0;
+  left: 12px;
+  background: var(--am-parcel-olive);
+}
+
+.parcelSignature span:nth-child(3) {
+  top: 12px;
+  left: 15px;
+  background: var(--am-parcel-harvest);
+}

@@ -1,0 +1,366 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--am-content-gap);
+  min-width: 0;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: end;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.intro {
+  margin: 0;
+  padding-inline-start: 24px;
+  border-inline-start: 2px solid var(--am-parcel-olive);
+  color: var(--am-text-muted);
+  line-height: 1.75;
+}
+
+.surface {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 32px);
+  background: var(--am-surface);
+  border: 1px solid var(--am-border);
+  border-radius: 8px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--am-border);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  color: var(--am-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  appearance: none;
+  padding: 8px 36px 8px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2353645C' stroke-width='1.8'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background-color: var(--am-surface);
+  color: var(--am-text);
+  font: inherit;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.context {
+  margin: 0;
+  color: var(--am-brand);
+  font-weight: 600;
+}
+
+.metricLabel {
+  margin: 0;
+  color: var(--am-text-muted);
+  font-size: 0.875rem;
+}
+
+.metricValue {
+  margin: 4px 0 0;
+  color: #174C38;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.period {
+  color: var(--am-text-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--am-text-muted);
+  font-size: 0.875rem;
+}
+
+.legend span {
+  width: 20px;
+  height: 3px;
+  background: #34775B;
+  border-radius: 2px;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 16px;
+  background: #F0F1E9;
+  color: var(--am-text-muted);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  color: var(--am-text-muted);
+  text-align: center;
+}
+
+.tableDetails {
+  border-top: 1px solid var(--am-border);
+}
+
+.tableDetails summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  color: #174C38;
+  font-weight: 500;
+  list-style: none;
+}
+
+.tableDetails summary::-webkit-details-marker {
+  display: none;
+}
+
+.tableDetails summary::after {
+  content: '+';
+  margin-inline-start: auto;
+  font-size: 1.25rem;
+}
+
+.tableDetails[open] summary::after {
+  content: '−';
+}
+
+.tableScroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.tableScroll table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableScroll caption {
+  padding: 12px 0;
+  text-align: start;
+  color: var(--am-text-muted);
+}
+
+.tableScroll th,
+.tableScroll td {
+  padding: 12px;
+  border-bottom: 1px solid var(--am-border);
+  text-align: end;
+}
+
+.tableScroll th:first-child {
+  text-align: start;
+}
+
+.tableScroll thead {
+  background: #F0F1E9;
+}
+
+@media (max-width: 767px) {
+  .header,
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .intro {
+    padding-inline-start: 16px;
+  }
+
+  .surface {
+    gap: 20px;
+  }
+
+  .field select {
+    font-size: 1rem;
+  }
+}
+
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding-inline-start: 20px;
+  border-inline-start: 3px solid #34775B;
+}
+
+.metric:nth-child(2) {
+  border-inline-start-color: #BB7955;
+}
+
+.metric:nth-child(3) {
+  border-inline-start-color: #A6B68C;
+}
+
+.metric dt {
+  color: var(--am-text-muted);
+  font-size: 0.875rem;
+}
+
+.metric dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+}
+
+.metricMeta {
+  color: var(--am-text-muted);
+  font-size: 0.8125rem;
+}
+
+.metricValue[data-direction="positive"],
+.tableScroll td[data-direction="positive"] {
+  color: #246B45;
+}
+
+.metricValue[data-direction="negative"],
+.tableScroll td[data-direction="negative"] {
+  color: #B94338;
+}
+
+.tableScroll td[data-direction="positive"],
+.tableScroll td[data-direction="negative"] {
+  font-weight: 600;
+}
+
+.results .trendChart {
+  height: clamp(280px, 28vw, 380px);
+}
+
+.insight {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-inline-start: 3px solid #34775B;
+  background: #F0F1E9;
+}
+
+.insight svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #34775B;
+}
+
+.insight h3 {
+  margin: 0 0 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #174C38;
+}
+
+.insight p {
+  margin: 0;
+  color: var(--am-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 767px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+
+  .metric:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .metric {
+    padding-inline-start: 12px;
+  }
+
+  .metricValue {
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+  }
+
+  .results .trendChart {
+    height: 300px;
+  }
+
+  .insight {
+    padding: 14px;
+  }
+}

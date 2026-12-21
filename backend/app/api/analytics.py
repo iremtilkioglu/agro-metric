@@ -1,10 +1,6 @@
-
-import logging
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from psycopg import OperationalError
-from psycopg_pool import PoolTimeout
 
 from backend.app.schemas.analytics import (
     AnalyticsOverviewResponse,
@@ -24,8 +20,6 @@ from backend.app.services.analytics import (
     get_production_trend,
     get_province_ranking,
 )
-
-logger = logging.getLogger(__name__)
 
 router = APIRouter(
     prefix="/api/v1/analytics",
@@ -48,16 +42,7 @@ def get_analytics_overview(
 ) -> AnalyticsOverviewResponse:
     """Return agricultural dataset statistics and numeric coverage."""
 
-    try:
-        return get_overview(request.app.state.db_pool)
-
-    except (OperationalError, PoolTimeout) as error:
-        logger.exception("Unable to fetch analytics overview")
-
-        raise HTTPException(
-            status_code=503,
-            detail="Database unavailable",
-        ) from error
+    return get_overview(request.app.state.db_pool)
 
 
 @router.get(
@@ -124,15 +109,6 @@ def get_analytics_land_trend(
             detail=str(error),
         ) from error
 
-    except (OperationalError, PoolTimeout) as error:
-        logger.exception("Unable to fetch agricultural land trend")
-
-        raise HTTPException(
-            status_code=503,
-            detail="Database unavailable",
-        ) from error
-
-
 
 @router.get(
     "/production-trend",
@@ -190,14 +166,6 @@ def get_analytics_production_trend(
             detail=str(error),
         ) from error
 
-    except (OperationalError, PoolTimeout) as error:
-        logger.exception("Unable to fetch production trend")
-
-        raise HTTPException(
-            status_code=503,
-            detail="Database unavailable",
-        ) from error
-
 
 @router.get(
     "/province-ranking",
@@ -253,14 +221,6 @@ def get_analytics_province_ranking(
             detail=str(exc),
         ) from exc
 
-    except (OperationalError, PoolTimeout) as exc:
-        logger.exception("Unable to fetch province ranking")
-
-        raise HTTPException(
-            status_code=503,
-            detail="Database unavailable",
-        ) from exc
-
 
 @router.get(
     "/production-map",
@@ -306,12 +266,4 @@ def get_analytics_production_map(
         raise HTTPException(
             status_code=404,
             detail=str(exc),
-        ) from exc
-
-    except (OperationalError, PoolTimeout) as exc:
-        logger.exception("Unable to fetch production map")
-
-        raise HTTPException(
-            status_code=503,
-            detail="Database unavailable",
         ) from exc

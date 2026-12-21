@@ -1,0 +1,377 @@
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.toolbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--am-border);
+  border-radius: 8px;
+  background: var(--am-surface);
+}
+
+.context {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.context > span,
+.detailHeader > span {
+  color: var(--am-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.context h2 {
+  margin: 0;
+  color: var(--am-brand);
+  font-size: 1.375rem;
+  overflow-wrap: anywhere;
+}
+
+.mapControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.basemapSelect {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background: var(--am-surface);
+  color: var(--am-brand);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.modes {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--am-background);
+}
+
+.modes button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--am-text-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.modes button[aria-pressed="true"] {
+  background: var(--am-brand);
+  color: white;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.mapColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mapFrame {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--am-border);
+  border-radius: 8px;
+  background: var(--am-surface);
+}
+
+.mapFrame > div:first-child {
+  border: 0;
+  border-radius: 0;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--am-border);
+  border-radius: 8px;
+  background: var(--am-surface);
+}
+
+.detailHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detailHeader h3 {
+  margin: 0;
+  color: var(--am-brand);
+  font-size: 1.375rem;
+  overflow-wrap: anywhere;
+}
+
+.metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--am-border);
+}
+
+.metrics dt,
+.coverage span {
+  color: var(--am-text-muted);
+  font-size: 0.8125rem;
+}
+
+.metrics dd {
+  margin: 0;
+  color: var(--am-brand);
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.metrics dd small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.metrics dd.status {
+  font-size: 0.875rem;
+}
+
+.coverage {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 2px solid var(--am-parcel-olive);
+}
+
+.coverage strong {
+  color: var(--am-brand);
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 12px 10px;
+  border-top: 1px solid var(--am-border);
+  background: var(--am-surface);
+}
+
+.legendDisclosure {
+  min-width: 0;
+}
+
+.legendSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--am-brand);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.legendSummary::-webkit-details-marker {
+  display: none;
+}
+
+.legendSummary::after {
+  content: '+';
+  font-size: 1rem;
+}
+
+.legendDisclosure[open] .legendSummary::after {
+  content: '−';
+}
+
+.legendContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--am-border);
+}
+
+.legendItems {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--am-text-muted);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.swatch {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--am-border);
+  border-radius: 2px;
+}
+
+.note {
+  margin: 0;
+  color: var(--am-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.workspace :is(button, select, summary):focus-visible {
+  outline: 2px solid #2457b7;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1279px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .coverage {
+    margin-top: 0;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .toolbar {
+    padding: 10px;
+  }
+
+  .mapControls {
+    width: 100%;
+  }
+
+  .basemapSelect {
+    flex: 1;
+    font-size: 1rem;
+  }
+
+  .modes {
+    flex: 1 0 100%;
+  }
+
+  .modes button {
+    flex: 1;
+  }
+
+  .details {
+    padding: 12px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .details:has(> div[aria-live]) > div[aria-live] {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .details .metrics {
+    flex: 1;
+    justify-content: space-evenly;
+  }
+
+  .details:not(:has(.metrics)) {
+    align-self: start;
+  }
+}
+
+
+.exportButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background: var(--am-surface);
+  color: var(--am-brand);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.exportButton:hover {
+  background: var(--am-brand-soft);
+}
+
+.exportButton:focus-visible {
+  outline: 2px solid var(--am-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exportButton {
+    transition: none;
+  }
+}

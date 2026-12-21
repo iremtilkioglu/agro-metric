@@ -1,0 +1,138 @@
+.panel {
+  position: relative;
+  min-width: 0;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background: var(--am-surface);
+  color: var(--am-brand);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::after {
+  content: '+';
+  font-size: 1rem;
+}
+
+.panel[open] .summary {
+  background: var(--am-brand-soft);
+}
+
+.panel[open] .summary::after {
+  content: '−';
+}
+
+.content {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(280px, calc(100vw - 40px));
+  padding: 16px;
+  border: 1px solid var(--am-border);
+  border-radius: 8px;
+  background: var(--am-surface);
+  box-shadow: 0 8px 24px rgb(23 76 56 / 12%);
+}
+
+.opacity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--am-text-muted);
+  font-size: 0.8125rem;
+}
+
+.labelRow output {
+  color: var(--am-brand);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.opacity input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--am-brand);
+  cursor: pointer;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--am-text);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--am-brand);
+}
+
+.reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background: var(--am-background);
+  color: var(--am-brand);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: var(--am-brand-soft);
+}
+
+.panel :focus-visible {
+  outline: 2px solid #2457b7;
+  outline-offset: 2px;
+}
+
+@media (max-width: 599px) {
+  .panel {
+    flex: 1 0 100%;
+  }
+
+  .summary::after {
+    margin-inline-start: auto;
+  }
+
+  .content {
+    inset-inline-start: 0;
+    width: 100%;
+  }
+}
