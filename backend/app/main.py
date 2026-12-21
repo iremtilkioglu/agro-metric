@@ -1,16 +1,18 @@
-
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response, status
-from psycopg import Error
-from psycopg_pool import PoolTimeout
+from psycopg import OperationalError
 
 from backend.app.api.analytics import router as analytics_router
 from backend.app.api.metadata import router as metadata_router
 from backend.app.api.spatial import router as spatial_router
 from backend.app.core.database import create_pool
+from backend.app.core.exceptions import (
+    database_unavailable_handler,
+)
+from backend.app.core.security import security_headers_middleware
 from backend.app.schemas.system import (
     ApiInfo,
     HealthResponse,
@@ -39,12 +41,18 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title="Agro Metric API",
     description=(
-        "Agricultural analytics and geospatial intelligence "
-        "platform for Türkiye."
+        "Agricultural analytics and geospatial intelligence platform for Türkiye."
     ),
     version="1.0.0",
     lifespan=lifespan,
 )
+app.middleware("http")(security_headers_middleware)
+
+app.add_exception_handler(
+    OperationalError,
+    database_unavailable_handler,
+)
+
 app.include_router(metadata_router)
 app.include_router(analytics_router)
 app.include_router(spatial_router)
@@ -97,12 +105,10 @@ def readiness_check(
         with request.app.state.db_pool.connection() as conn:
             conn.execute("SELECT 1").fetchone()
 
-    except (Error, PoolTimeout):
+    except OperationalError:
         logger.warning("Database readiness check failed")
 
-        response.status_code = (
-            status.HTTP_503_SERVICE_UNAVAILABLE
-        )
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
 
         return ReadinessResponse(
             status="unavailable",

@@ -5,11 +5,11 @@
 
 - Project: Agro Metric
 - Target version: 1.0.0
-- Document version: 0.3
+- Document version: 0.5
 - Created: 2026-12-12
-- Last updated: 2026-12-14
+- Last updated: 2026-12-21
 - Status: Active
-- Current phase: Backend metadata completed; documentation and Git checkpoint
+- Current phase: V1 documentation and delivery verification
 - Target release date: 2026-12-25
 
 ## 2. Purpose
@@ -322,7 +322,7 @@ are maintained in docs/architecture/adr/.
 | TD-009 | Standardized province codes | Cross-dataset geographic integration | Accepted |
 | TD-010 | Preserve NULL and zero separately | Prevent incorrect statistical interpretation | Accepted |
 | TD-011 | Rule-based analytics in V1 | Reliable calculations without paid AI services | Accepted |
-| TD-012 | ArcGIS Maps SDK | Alignment with geospatial project objectives | Pending license verification |
+| TD-012 | ArcGIS Maps SDK | Initial mapping candidate | Superseded by TD-025 |
 | TD-013 | Local-first deployment | Minimize infrastructure costs | Accepted |
 | TD-014 | English technical documentation | International portfolio accessibility | Accepted |
 | TD-015 | uv-managed Python 3.12.16 | Isolated project environment | Implemented |
@@ -335,6 +335,17 @@ are maintained in docs/architecture/adr/.
 | TD-022 | GitHub Actions CI | Automated quality verification | Implemented |
 | TD-023 | Separate spatial and analytical APIs | Reduce repeated geometry transfers | Implemented |
 | TD-024 | Original geometry resolution | Avoid additional simplification errors | Implemented |
+| TD-025 | MapLibre GL JS | Interactive mapping without a mandatory commercial SDK | Implemented |
+| TD-026 | Apache ECharts | Reusable analytical visualization | Implemented |
+| TD-027 | URL-based filters | Shareable analytical selections | Implemented |
+| TD-028 | Generated API contracts | Reduce frontend and backend contract drift | Implemented |
+| TD-029 | Shared temporal classification | Comparable historical map colors | Implemented |
+| TD-030 | Restricted database reader | Reduce API privileges | Implemented |
+| TD-031 | Isolated production containers | Separate operational environments | Implemented locally |
+| TD-032 | Deferred visualization rendering | Reduce initial application work | Implemented |
+| TD-033 | Localized static metadata | Improve metadata availability without JavaScript | Implemented |
+| TD-034 | Domain-controlled indexing | Prevent unintended local indexing | Implemented |
+| TD-035 | Localized noscript content | Provide accessible source and scope information | Implemented |
 
 ## 8. Open Research Questions
 
@@ -345,7 +356,7 @@ are maintained in docs/architecture/adr/.
 | RQ-003 | Why does product coverage change between years? | Medium | Open |
 | RQ-004 | What are the applicable TÜİK redistribution conditions? | High | Open |
 | RQ-005 | How should overlapping product categories be aggregated? | High | Open |
-| RQ-006 | Can ArcGIS meet local development requirements without paid services? | High | Open |
+| RQ-006 | Can ArcGIS meet local development requirements without paid services? | High | Superseded by MapLibre selection |
 | RQ-007 | Which indicators are available in fruit datasets? | High | Observed; source definitions pending |
 | RQ-008 | Which climate datasets are suitable for regional analysis? | Optional | Open |
 
@@ -369,11 +380,11 @@ are maintained in docs/architecture/adr/.
 - [x] Acquire agricultural land datasets.
 - [ ] Investigate official missing value definitions.
 - [ ] Confirm statistical data reuse conditions.
-- [ ] Evaluate map SDK usage requirements.
+- [x] Select a mapping library for V1.
 - [ ] Evaluate optional climate data sources.
 - [x] Extend the data dictionary.
 - [x] Extend the data quality report.
-- [ ] Finalize the V1 product scope.
+- [x] Finalize the delivered V1 analytical scope.
 
 ## 11. Definition of Research Phase Completion
 
@@ -483,6 +494,82 @@ developer-provided local execution evidence.
 Independent source reconciliation and production
 readiness verification remain incomplete.
 
+## 6.13 - Frontend and production milestone (2026-12-21)
+
+The frontend was implemented using React, TypeScript, Vite,
+MapLibre GL JS and Apache ECharts.
+
+Five bilingual analytical pages were developed with
+responsive layouts, URL-based filters and typed API contracts.
+
+### Analytical implementation
+
+- Interactive province-level production maps.
+- Historical playback and shared classification scales.
+- Production trends, rankings and multi-year heatmaps.
+- Crop and regional comparisons.
+- Agricultural land trends.
+- Supported analytical CSV exports.
+- Dedicated methodology and source information.
+
+Missing observations remain distinct from explicit zeros.
+
+Advanced statistical and predictive indicators remain
+outside the delivered V1 scope.
+
+### Security and infrastructure
+
+The API now uses a restricted database reader role.
+
+Database resource limits and separate production
+container networks were introduced.
+
+The original development snapshot was restored into
+an independent local production database.
+
+Nginx provides the application gateway, request limits,
+security headers and response compression.
+
+### Performance findings
+
+Staged local mobile Lighthouse performance scores
+improved from 73 to 88.
+
+Observed cumulative layout shift decreased from 0.691 to 0.
+
+Compressed geometry transfer size was approximately
+68.25 percent smaller than the uncompressed response.
+
+These measurements are local observations rather than
+controlled benchmark averages or public capacity guarantees.
+
+### Discoverability and accessibility
+
+Localized routes, static metadata, canonical policies,
+sitemap generation and JSON-LD were implemented.
+
+JavaScript-disabled fallback content provides localized
+dataset scope, source attribution and navigation.
+
+Browser verification included responsive layouts,
+keyboard interaction and localized metadata behavior.
+
+Public indexing, complete accessibility conformance
+and generative-engine visibility remain unverified.
+
+### Documentation and remaining work
+
+Four additional architecture decision records were created.
+
+Frontend architecture, security, performance, deployment
+and technical debt documentation were added.
+
+Final regression, frontend CI integration, source-rights
+review and public deployment remain open.
+
+Independent statistical and technical review remains
+incomplete.
+
 ## 12. Revision History
 
 | Version | Date | Description |
@@ -491,3 +578,4 @@ readiness verification remain incomplete.
 | 0.2 | 2026-12-14 | Record 14 December implementation milestone and remaining research |
 | 0.3 | 2026-12-14 | Record database, backend and local Git milestone |
 | 0.4 | 2026-12-15 | Record analytics, spatial APIs, CI and ADR milestones |
+| 0.5 | 2026-12-21 | Record frontend, production, security, performance and SEO milestones |

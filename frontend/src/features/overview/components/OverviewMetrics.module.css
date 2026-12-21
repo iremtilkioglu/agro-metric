@@ -1,0 +1,118 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--am-space-5);
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--am-space-2);
+  min-width: 0;
+  padding: var(--am-space-6);
+  background: var(--am-surface);
+  border: 1px solid var(--am-border);
+  border-radius: var(--am-radius-panel);
+  transition:
+    border-color var(--am-transition-fast),
+    box-shadow var(--am-transition-panel);
+}
+
+.metricCard:hover {
+  border-color: var(--am-sage);
+  box-shadow: 0 6px 20px rgb(23 76 56 / 6%);
+}
+
+.metricHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--am-space-2);
+}
+
+.metricHeader h3 {
+  font-family: var(--am-font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--am-text-muted);
+}
+
+.metricIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--am-radius-control);
+  color: var(--am-brand);
+  background: var(--am-brand-soft);
+}
+
+.metricValue {
+  font-family: var(--am-font-mono);
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+  color: var(--am-brand);
+  overflow-wrap: anywhere;
+}
+
+.metricDescription {
+  font-size: 0.875rem;
+  color: var(--am-text-muted);
+}
+
+@media (max-width: 1023px) {
+  .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 599px) {
+  .metricCard {
+      padding: var(--am-space-4);
+    }
+}
+
+@media (max-width: 479px) {
+  .metrics {
+      grid-template-columns: 1fr;
+    }
+}
+
+.metricCard[data-metric='provinces'] {
+  --metric-accent: var(--am-parcel-forest);
+}
+
+.metricCard[data-metric='crops'] {
+  --metric-accent: var(--am-parcel-olive);
+}
+
+.metricCard[data-metric='observations'] {
+  --metric-accent: var(--am-parcel-harvest);
+}
+
+.metricCard[data-metric='period'] {
+  --metric-accent: var(--am-parcel-earth);
+}
+
+.metricAccent {
+  display: block;
+  width: 30px;
+  height: 5px;
+  margin-top: auto;
+  background: var(--metric-accent, var(--am-brand));
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+}
+
+.metricDescription {
+  padding-bottom: var(--am-space-3);
+}
+
+@media (max-width: 767px) {
+  .metrics {
+      gap: var(--am-space-3);
+    }
+}

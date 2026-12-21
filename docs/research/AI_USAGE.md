@@ -5,9 +5,9 @@
 
 - Project: Agro Metric
 - Target version: 1.0.0
-- Document version: 0.4
+- Document version: 0.5
 - Created: 2026-12-12
-- Last updated: 2026-12-15
+- Last updated: 2026-12-21
 - Status: Active
 - Development approach: AI-Assisted Engineering
 
@@ -220,9 +220,9 @@ without appropriate authorization.
 Agro Metric V1 does not require an integrated
 generative AI API.
 
-The analytical engine will use documented,
-deterministic calculations implemented through
-the application backend.
+The analytical engine uses documented, deterministic
+calculations implemented through backend SQL and Python
+logic and supported frontend TypeScript transformations.
 
 AI is used as a development assistant,
 not as the source of agricultural observations
@@ -423,6 +423,112 @@ AI assistance remains a development workflow.
 No generative AI service is integrated into the
 application runtime.
 
+## 11.6 AI-013 - Frontend architecture and product design
+
+- Period: 2026-12-17 to 2026-12-21.
+- AI contribution: Proposed frontend architecture,
+  technology comparisons, design tokens, component
+  responsibilities, navigation, responsive layouts,
+  localization and server-state management.
+- Developer contribution: Directed the visual identity,
+  evaluated design alternatives, selected product
+  requirements and approved technology decisions.
+- Implementation: React, TypeScript, Vite, MapLibre GL JS,
+  Apache ECharts, TanStack Query and i18next.
+- Limitation: Architecture recommendations were developed
+  collaboratively and have not received independent
+  expert review.
+
+## 11.7 AI-014 - Frontend implementation and analytics
+
+- Period: 2026-12-17 to 2026-12-21.
+- AI contribution: Generated substantial frontend code,
+  guarded terminal modification scripts, API integration,
+  analytical transformations, map interactions, charts,
+  filters, comparison views and CSV export utilities.
+- Developer contribution: Applied changes locally,
+  inspected application behavior, evaluated visual
+  results, reported defects and controlled acceptance.
+- Verification: Staged TypeScript, ESLint, Vitest,
+  API integration and Playwright checks were executed.
+- Limitation: AI-generated implementation and tests
+  may share incorrect assumptions. Passing tests do
+  not establish independent analytical correctness.
+
+## 11.8 AI-015 - Security and production architecture
+
+- Period: December 2026.
+- AI contribution: Proposed restricted database roles,
+  database resource limits, Docker production isolation,
+  Nginx configuration, security headers, rate limits
+  and associated verification procedures.
+- Developer contribution: Executed configuration changes,
+  restored the production database, ran security checks
+  and supplied terminal and browser evidence.
+- Verification: Local production services, restricted
+  access, readiness, security headers and rate-limit
+  behavior were tested.
+- Limitation: No independent penetration test or
+  public infrastructure security assessment was performed.
+
+## 11.9 AI-016 - Performance, accessibility and SEO
+
+- Period: December 2026.
+- AI contribution: Assisted with Lighthouse diagnosis,
+  layout stability, deferred visualization rendering,
+  keyboard interaction, localized routing, static
+  metadata, sitemap generation and structured data.
+- Developer contribution: Executed browser measurements,
+  inspected application behavior, tested proposed fixes
+  and provided local verification evidence.
+- Observed evidence: Local Lighthouse performance scores
+  improved from 73 to 88, and observed layout shift
+  decreased from 0.691 to zero.
+- Limitation: Measurements were collected across separate
+  local runs. Complete accessibility compliance, public
+  indexing and generative-engine visibility are unverified.
+
+## 11.10 AI-017 - Delivery documentation and technical debt
+
+- Date: 2026-12-21.
+- AI contribution: Drafted architecture decision records,
+  frontend architecture documentation, security and
+  performance reports, deployment instructions,
+  methodology updates and technical debt priorities.
+- Developer contribution: Applied documentation changes,
+  provided local execution evidence and retained control
+  over project scope and release decisions.
+- Verification: Documentation changes were checked against
+  reported implementation behavior and staged test results.
+- Limitation: Final consolidated regression and public
+  deployment verification remain pending.
+
+## 11.11 Development contribution disclosure
+
+Agro Metric is an AI-assisted engineering project.
+
+ChatGPT generated substantial portions of implementation
+code, automated tests, technical documentation and
+terminal-based modification scripts.
+
+The developer defined product objectives, acquired
+source datasets, participated in architecture and design
+decisions, executed changes locally, inspected results,
+reported problems and controlled project acceptance.
+
+The assistant did not independently operate the
+developer's local development environment.
+
+Verification records are based primarily on developer-
+provided terminal output, browser observations and
+documented local measurements.
+
+The project does not claim independently authored code
+or completed independent expert verification.
+
+No generative AI service is integrated into the
+application runtime.
+
 ## 15. Revision History
 
 | Version | Date | Description |
@@ -431,3 +537,4 @@ application runtime.
 | 0.2 | 2026-12-14 | Document AI-assisted ETL development and local verification boundary |
 | 0.3 | 2026-12-14 | Record AI-assisted database and API development and evidence boundary |
 | 0.4 | 2026-12-15 | Document AI-assisted analytics, spatial architecture, CI and verification |
+| 0.5 | 2026-12-21 | Document frontend, security, performance, SEO and development contributions |

@@ -1,0 +1,650 @@
+{
+  "navigation": {
+    "overview": "Overview",
+    "mapExplorer": "Map Explorer",
+    "production": "Production Analysis",
+    "land": "Agricultural Land",
+    "methodology": "Data & Methodology",
+    "primary": "Primary navigation",
+    "skipToContent": "Skip to main content"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred.",
+    "retry": "Try again",
+    "noData": "No data available.",
+    "language": "Language",
+    "notFound": "The requested page could not be found.",
+    "backToHome": "Back to overview"
+  },
+  "noscript": {
+    "notice": "Enable JavaScript to use interactive maps, charts and data filters.",
+    "about": "Data coverage and sources",
+    "scope": "Agro Metric is an independent analytics platform for exploring agricultural production and land data across all 81 provinces of Türkiye from 2016 to 2025.",
+    "sources": "Agricultural statistics originate from TÜİK MEDAS and geographic boundaries from OpenStreetMap. Agro Metric is not an official TÜİK platform.",
+    "limitations": "Missing observations are not treated as zero values. Data coverage may vary by crop, province and year. Map boundaries must not be used for legal boundary determination.",
+    "navigation": "Analysis pages",
+    "references": "Original data sources"
+  },
+  "seo": {
+    "overview": {
+      "title": "Agricultural Data Analysis for Türkiye",
+      "description": "Explore agricultural production and land data across all 81 provinces of Türkiye from 2016 to 2025."
+    },
+    "mapExplorer": {
+      "title": "Agricultural Production Map",
+      "description": "Explore the geographical distribution of agricultural production across the provinces of Türkiye."
+    },
+    "production": {
+      "title": "Agricultural Production Analysis",
+      "description": "Explore and compare crop production data by crop, province and year."
+    },
+    "land": {
+      "title": "Agricultural Land Analysis",
+      "description": "Explore annual changes in agricultural land across Türkiye at national and provincial levels."
+    },
+    "methodology": {
+      "title": "Data Sources and Methodology",
+      "description": "Explore Agro Metric's data sources, processing methods, calculation rules and data quality approach."
+    },
+    "notFound": {
+      "title": "Page Not Found",
+      "description": "The requested Agro Metric page could not be found."
+    }
+  },
+  "overview": {
+    "deferred": {
+      "production": "Load production analysis",
+      "map": "Load production map",
+      "trend": "Load production trend",
+      "ranking": "Load province rankings"
+    },
+    "eyebrow": "AGRICULTURAL DATA INTELLIGENCE",
+    "title": "Türkiye's agricultural landscape",
+    "description": "Explore agricultural production, regional differences and changes over time through official statistics.",
+    "source": "Data source: TurkStat",
+    "refreshError": "Data could not be refreshed. Results from the last successful request are displayed.",
+    "metrics": {
+      "title": "Key indicators",
+      "provinces": "Province coverage",
+      "provincesDescription": "Geographic data coverage",
+      "crops": "Agricultural crops",
+      "cropsDescription_one": "{{count}} crop category",
+      "cropsDescription_other": "{{count}} crop categories",
+      "observations": "Total observations",
+      "observationsDescription_one": "{{count}} indicator",
+      "observationsDescription_other": "{{count}} indicators",
+      "period": "Data period",
+      "periodDescription_one": "{{count}} year of data",
+      "periodDescription_other": "{{count}} years of data",
+      "periodUnavailable": "Data period unavailable."
+    },
+    "coverage": {
+      "title": "Overall dataset coverage",
+      "description": "Distribution of observations across all crops, provinces, years and indicators.",
+      "reported": "Reported positive value",
+      "zero": "Zero value",
+      "missing": "Missing value",
+      "note": "{{count}} observations contain numeric values. Coverage measures numeric data availability, not data accuracy."
+    },
+    "hero": {
+      "eyebrow": "AGRICULTURAL DATA INTELLIGENCE",
+      "titleFirst": "The agricultural",
+      "titleSecond": "data atlas.",
+      "description": "Geography, production and time. A new perspective on Türkiye's agricultural data.",
+      "action": "Explore the analysis",
+      "signature": "AGRICULTURE / GEOGRAPHY / STATISTICS"
+    },
+    "dataset": {
+      "eyebrow": "01 / DATA LANDSCAPE",
+      "description": "A decade of agricultural data, provincial production statistics and regional analysis. Explore Türkiye's agricultural landscape from a comprehensive perspective."
+    },
+    "production": {
+      "eyebrow": "02 / PRODUCTION ANALYSIS",
+      "title": "Explore agricultural production.",
+      "description": "Explore crop production volumes across Türkiye and their geographical distribution by province."
+    }
+  },
+  "filters": {
+    "title": "Analysis filters",
+    "category": "Crop category",
+    "crop": "Agricultural crop",
+    "year": "Production year",
+    "noOptions": "No options available",
+    "categories": {
+      "cereals": "Cereals and other field crops",
+      "fruits": "Fruits, beverage and spice crops",
+      "vegetables": "Vegetables"
+    },
+    "reset": "Reset",
+    "shortCategories": {
+      "cereals": "Cereals",
+      "fruits": "Fruits",
+      "vegetables": "Vegetables"
+    },
+    "searchCrop": "Search crops",
+    "searchPlaceholder": "Search by crop name",
+    "clearSearch": "Clear search",
+    "noSearchResults": "No matching crops found.",
+    "resultCount_one": "{{count}} product",
+    "resultCount_other": "{{count}} products"
+  },
+  "productionSummary": {
+    "title": "{{crop}} production",
+    "context": "Türkiye · {{year}}",
+    "tonnes": "tonnes",
+    "provinceUnit": "provinces",
+    "coverageDescription": "Numeric data coverage by province",
+    "metrics": {
+      "production": "Reported production",
+      "provinces": "Provinces with numeric data",
+      "coverage": "Data coverage"
+    },
+    "partialCoverage_one": "Numeric production data is unavailable for {{count}} province. Reported production excludes missing values.",
+    "partialCoverage_other": "Numeric production data is unavailable for {{count}} provinces. Reported production excludes missing values."
+  },
+  "methodology": {
+    "eyebrow": "DATA TRANSPARENCY",
+    "description": "Explore the dataset, data coverage and observation statuses behind Agro Metric analyses.",
+    "report": {
+      "contents": "Contents",
+      "sections": {
+        "inventory": {
+          "title": "Dataset inventory",
+          "description": "Source files and analytical database coverage."
+        },
+        "sources": {
+          "title": "Data sources",
+          "description": "Data provenance, usage conditions and attribution."
+        },
+        "pipeline": {
+          "title": "Data pipeline",
+          "description": "From raw source files to interactive analytics."
+        },
+        "quality": {
+          "title": "Data quality",
+          "description": "Numeric observations and missing-data semantics."
+        },
+        "calculations": {
+          "title": "Calculation methods",
+          "description": "Analytical formulas and validity conditions."
+        },
+        "spatial": {
+          "title": "Spatial data",
+          "description": "Geographic integration and map visualization methods."
+        },
+        "limitations": {
+          "title": "Limitations",
+          "description": "Conditions to consider when interpreting results."
+        }
+      },
+      "inventory": {
+        "observations": "Observations",
+        "provinces": "Provinces",
+        "crops": "Crops",
+        "indicators": "Indicators",
+        "caption": "V1 source file inventory",
+        "dataset": "Dataset",
+        "provider": "Provider",
+        "files": "Files",
+        "total": "Total source files",
+        "note": "The inventory covers agricultural data for 2016–2025 and province geometries. File counts come from the documented source registry; the statistics above come from the analytics API.",
+        "datasets": {
+          "cereals": "Cereals and other field crops",
+          "fruits": "Fruits, beverage and spice crops",
+          "vegetables": "Vegetables",
+          "land": "Agricultural land",
+          "geometry": "Province boundaries"
+        }
+      },
+      "sources": {
+        "tuik": "Annual province-level crop production and agricultural land statistics for 2016–2025 were acquired as CSV exports through TÜİK MEDAS.",
+        "osm": "Province geometries obtained through Rodosto Technology from the Geofabrik Turkey extract. OSM source date: 26 September 2026. Source license: ODbL 1.0. © OpenStreetMap contributors.",
+        "visit": "Visit data portal",
+        "license": "Attribution and licensing",
+        "disclaimer": "Review of TÜİK reuse and redistribution terms is incomplete. ODbL derivative database obligations require further assessment. Data acquisition does not imply permission to publish."
+      },
+      "pipeline": {
+        "source": {
+          "title": "Raw source data",
+          "description": "24 agricultural CSV files and one GeoJSON file. Original files are preserved and registered using SHA-256 fingerprints."
+        },
+        "etl": {
+          "title": "ETL and validation",
+          "description": "Pandas transforms tables into long format. Province codes, crops, units and observation statuses are normalized. Decimal is used for numeric parsing."
+        },
+        "database": {
+          "title": "PostgreSQL and PostGIS",
+          "description": "Data is loaded using Psycopg COPY and transactions. Numeric values use the numeric type, while province geometries are stored in PostGIS."
+        },
+        "api": {
+          "title": "Analytics API",
+          "description": "FastAPI and SQL queries expose production, rankings, annual changes, coverage and spatial data."
+        },
+        "frontend": {
+          "title": "Interactive analytics",
+          "description": "React and TypeScript provide filterable analytics, ECharts visualizations, MapLibre maps and CSV exports."
+        }
+      },
+      "quality": {
+        "REPORTED": {
+          "title": "Reported value",
+          "description": "A positive numeric observation present in the source."
+        },
+        "ZERO": {
+          "title": "Explicit zero",
+          "description": "A numeric value explicitly reported as zero."
+        },
+        "MISSING": {
+          "title": "Missing value",
+          "description": "An observation exists but has no usable numeric value."
+        },
+        "ABSENT": {
+          "title": "Absent observation",
+          "description": "An expected observation does not exist. This status is derived in analytical queries."
+        },
+        "note": "Missing values are not converted to zero. ABSENT is not stored as a source observation. Data coverage is not a measure of statistical accuracy or confidence."
+      },
+      "calculations": {
+        "coverage": {
+          "title": "Data coverage",
+          "formula": "Coverage (%) = Numeric observations / Relevant observations × 100",
+          "description": "Dataset coverage uses stored observations as its denominator. Province-level analytics use the expected province count. Explicit zeros count as numeric data. Coverage does not measure accuracy."
+        },
+        "production": {
+          "title": "Total production",
+          "formula": "P = Σ pᵢ",
+          "description": "Reported numeric production values are summed in tonnes. Missing observations are not treated as zero. Incomplete totals must not be interpreted as complete totals."
+        },
+        "share": {
+          "title": "Production share",
+          "formula": "Share (%) = Province production / Reported national production × 100",
+          "description": "Shares use the reported national total for the same crop and year. A zero denominator produces an undefined result. Incomplete national coverage limits interpretation."
+        },
+        "annualChange": {
+          "title": "Annual change",
+          "formula": "Δ (%) = (Vₜ − Vₜ₋₁) / Vₜ₋₁ × 100",
+          "description": "Calculated by the backend. Both consecutive years must have complete coverage and the previous value must be nonzero."
+        },
+        "absoluteChange": {
+          "title": "Absolute period change",
+          "formula": "Δ = Vend − Vstart",
+          "description": "Calculated in the frontend using the selected period's start and end values. Both endpoint years must have complete coverage."
+        },
+        "periodChange": {
+          "title": "Percentage period change",
+          "formula": "Δ (%) = (Vend − Vstart) / Vstart × 100",
+          "description": "Compares start and end values. The starting value must be positive. This is not a compound annual growth rate."
+        },
+        "land": {
+          "title": "Agricultural land and unit conversion",
+          "formula": "1 ha = 10 da = 10,000 m²",
+          "description": "The reported total agricultural area is used. Annual land areas are not summed across years. The five land categories reconcile with the separate total-area source for all 810 province-year groups."
+        },
+        "index": {
+          "title": "Relative change index",
+          "formula": "Iₜ = Vₜ / V₀ × 100",
+          "description": "The frontend sets the starting year to 100. The starting value must be positive and relevant years must have complete coverage. Series of different magnitudes can be compared relatively."
+        },
+        "ranking": {
+          "title": "Province ranking",
+          "formula": "SQL RANK() — 1, 2, 2, 4",
+          "description": "Numeric production values are ranked in descending order. Equal values share the same rank. Missing and absent observations are excluded."
+        }
+      },
+      "spatial": {
+        "geometry": {
+          "title": "Province geometries",
+          "description": "81 valid MultiPolygon geometries are stored in PostGIS using EPSG:4326. The processed dataset contains 140,803 vertices. The source coordinate reference system has not been independently verified."
+        },
+        "integration": {
+          "title": "Geographic data integration",
+          "description": "Agricultural observations and geometries are joined using two-character province codes. Leading zeros are preserved."
+        },
+        "classification": {
+          "title": "Quantile classification",
+          "description": "Positive production values are divided into up to five color classes. Duplicate class boundaries are merged. Map Explorer uses a shared scale across the reference period."
+        },
+        "extrusion": {
+          "title": "Three-dimensional production visualization",
+          "description": "Visual height = production / reference maximum × 180,000. Height represents production magnitude, not actual terrain elevation."
+        }
+      },
+      "limitations": {
+        "coverage": "Coverage may vary by crop, province and year. Missing values are not estimated or imputed.",
+        "revisions": "Subsequent source revisions and crop classification changes may affect historical comparisons.",
+        "geography": "OSM-derived boundaries are not official administrative or cadastral boundaries and must not be used for legal boundary determination.",
+        "causality": "Changes in production and land area do not establish causality.",
+        "prediction": "V1 provides historical and descriptive analytics. It does not include forecasting models or climate data.",
+        "precision": "Decimal precision is preserved in the database. Numeric representation and rounding differences may occur in the API and interface.",
+        "validation": "Structural validation and automated tests do not guarantee the independent accuracy of source statistics.",
+        "independence": "Agro Metric is an independent portfolio project, not an official product of TÜİK or other data providers."
+      }
+    }
+  },
+  "productionMap": {
+    "title": "The geography of production.",
+    "context": "{{crop}} · {{year}}",
+    "legend": "Production volume (tonnes)",
+    "classification": "Color ranges use quantile classification based on positive production values for the selected crop and year.",
+    "provinceDetails": "Province details",
+    "selectProvince": "Select province",
+    "selectPlaceholder": "All Türkiye",
+    "selectHint": "Select a province on the map or from the list to explore its production data.",
+    "production": "Production volume",
+    "share": "Share of reported total production",
+    "rank": "Production ranking",
+    "dataStatus": "Data status",
+    "tonnes": "tonnes",
+    "webglError": "The map cannot be displayed. Use the province selector to access the data.",
+    "status": {
+      "REPORTED": "Reported value",
+      "ZERO": "Zero production",
+      "MISSING": "Missing data",
+      "ABSENT": "Absent data"
+    },
+    "eyebrow": "03 / SPATIAL ANALYSIS",
+    "description": "Explore agricultural production across provinces and discover regional differences.",
+    "year": "Production year",
+    "selectedProvince": "Selected province",
+    "filtersTitle": "Map filters"
+  },
+  "productionTrend": {
+    "eyebrow": "04 / TEMPORAL ANALYSIS",
+    "title": "Production over time.",
+    "description": "Explore the evolution of agricultural production and variations across years.",
+    "geography": "Geographic scope",
+    "national": "Türkiye nationwide",
+    "production": "Reported production",
+    "coverage": "Data coverage",
+    "legend": "Reported production (tonnes)",
+    "year": "Year",
+    "annualChange": "Annual change",
+    "viewTable": "View data table",
+    "noNumericData": "No numeric production data is available for the selected crop and geographic scope.",
+    "coverageNotice": "Data coverage is incomplete for some years. Missing values are not treated as zero. Annual change is calculated only for comparable records.",
+    "previousYear": "Compared with {{year}}",
+    "peakProduction": "Highest reported production",
+    "insightTitle": "Year-over-year insight",
+    "insightIncrease": "Reported production in {{year}} increased by {{change}} compared with {{previousYear}}.",
+    "insightDecrease": "Reported production in {{year}} decreased by {{change}} compared with {{previousYear}}.",
+    "insightStable": "Reported production in {{year}} remained unchanged from the previous year.",
+    "insightUnavailable": "A comparable annual change could not be calculated for the latest year. Data coverage and the previous year's production value must be considered."
+  },
+  "annualChange": {
+    "title": "Annual production change",
+    "description": "Explore the direction and magnitude of production changes compared with the previous year.",
+    "increase": "Increase",
+    "decrease": "Decrease",
+    "unavailable": "Annual change unavailable",
+    "emptyDescription": "No comparable annual change is available for the selected crop and geographic scope.",
+    "methodology": "Annual change is calculated only for consecutive years with complete data coverage and non-zero previous-year production. Empty bars may represent unavailable changes; zero change is displayed as 0% in the data table."
+  },
+  "provinceRanking": {
+    "eyebrow": "05 / REGIONAL COMPARISON",
+    "title": "Leading agricultural provinces.",
+    "description": "Compare agricultural production across provinces and explore leading production centres.",
+    "leader": "Leading producer",
+    "share": "Share of reported production",
+    "shareContext": "Nationwide",
+    "returnedCount_one": "{{count}} province",
+    "returnedCount_other": "{{count}} provinces",
+    "rank": "Rank",
+    "province": "Province",
+    "noNumericData": "No numeric production data is available for the selected crop and year.",
+    "methodologyTitle": "Ranking and production share",
+    "methodology": "The ranking includes provinces with numeric production data. Production shares are calculated using nationwide reported production, not just the top 10 provinces. Equal production values receive the same rank.",
+    "coverageNotice_one": "Numeric production data is unavailable for {{count}} province. The ranking is limited to available records.",
+    "coverageNotice_other": "Numeric production data is unavailable for {{count}} provinces. The ranking is limited to available records."
+  },
+  "transparency": {
+    "eyebrow": "06 / DATA TRANSPARENCY",
+    "title": "The methodology behind the data.",
+    "description": "Every statistic has a source, scope and calculation method. Explore how we process and interpret the data.",
+    "source": {
+      "title": "Official data sources",
+      "description": "Analyses are based on agricultural production statistics published by TurkStat."
+    },
+    "integrity": {
+      "title": "Data integrity",
+      "description": "Missing values, absent records and zero production are treated separately."
+    },
+    "geography": {
+      "title": "Geographical coverage",
+      "description": "Explore all 81 provinces of Türkiye through the 2016–2025 data archive."
+    },
+    "calculation": {
+      "title": "Transparent calculations",
+      "description": "Production shares, annual changes and data coverage follow documented calculation methods."
+    },
+    "disclaimer": "Agro Metric is an independent data analytics project, not an official TurkStat application.",
+    "link": "Explore data and methodology"
+  },
+  "footer": {
+    "tagline": "Agriculture, geography and statistics.",
+    "description": "An independent analytics platform designed to explore, compare and understand agricultural data across Türkiye.",
+    "navigationLabel": "Footer navigation",
+    "explore": "Explore",
+    "resources": "Data and resources",
+    "turkstat": "TurkStat",
+    "period": "DATA PERIOD",
+    "pages": {
+      "overview": "Overview",
+      "production": "Production analysis",
+      "land": "Agricultural land",
+      "methodology": "Data and methodology",
+      "mapExplorer": "Map"
+    }
+  },
+  "pageHeaders": {
+    "mapExplorer": {
+      "eyebrow": "GEOSPATIAL DATA ANALYSIS",
+      "description": "Explore agricultural production across Türkiye, compare provinces and examine regional changes."
+    },
+    "production": {
+      "eyebrow": "STATISTICAL ANALYSIS",
+      "description": "Examine agricultural production over time, differences between crops and regional production trends."
+    },
+    "land": {
+      "eyebrow": "AGRICULTURAL LAND ANALYSIS",
+      "description": "Explore agricultural land across Türkiye, its regional distribution and changes over time."
+    }
+  },
+  "mapExplorer": {
+    "filtersTitle": "Analysis controls",
+    "reset": "Reset",
+    "category": "Crop category",
+    "workspace": "Geospatial workspace",
+    "viewMode": "Map view",
+    "mode2d": "2D Map",
+    "mode3d": "3D Production",
+    "legend": "Production distribution (tonnes)",
+    "selectedProvince": "Selected province",
+    "noSelection": "Select a province",
+    "production": "Production volume",
+    "tonnes": "tonnes",
+    "share": "Production share",
+    "rank": "National rank",
+    "dataStatus": "Data status",
+    "coverage": "Numeric data coverage",
+    "selectHint": "Select a province on the map or use the province filter to explore its production statistics.",
+    "extrusionNote": "3D heights are linearly proportional to production using the shared period maximum. They do not represent actual terrain elevation.",
+    "status": {
+      "REPORTED": "Reported data",
+      "ZERO": "Zero production",
+      "MISSING": "Missing data",
+      "ABSENT": "No record"
+    },
+    "basemap": "Basemap",
+    "basemapUnavailable": "Basemap unavailable. Showing the local map.",
+    "basemaps": {
+      "liberty": "Geographic",
+      "positron": "Minimal",
+      "dark": "Dark",
+      "local": "Agro Metric"
+    },
+    "periodScale": "Shared period scale: {{start}}–{{end}}",
+    "scaleDescription": "Color classes are based on the distribution of positive provincial production values across the period.",
+    "referenceMaximum": "Reference maximum: {{value}} tonnes",
+    "timeline": {
+      "title": "Timeline",
+      "description": "Explore geographical changes in production over time.",
+      "play": "Play automatically",
+      "pause": "Pause",
+      "reset": "Return to the first year",
+      "year": "Production year",
+      "speed": "Playback speed"
+    },
+    "layers": {
+      "title": "Layer settings",
+      "opacity": "Production layer opacity",
+      "borders": "Show province boundaries",
+      "reset": "Restore default settings"
+    },
+    "comparison": {
+      "select": "Province to compare",
+      "placeholder": "Select second province",
+      "hint": "Compare production data for two provinces.",
+      "title": "Province comparison",
+      "production": "Production volume (tonnes)",
+      "share": "Production share",
+      "rank": "National ranking",
+      "status": "Data status",
+      "difference": "Production difference",
+      "differenceNote": "First province minus second province",
+      "trend": "Annual production comparison",
+      "missingNote": "Missing values are not treated as zero.",
+      "indicator": "Indicator",
+      "year": "Year",
+      "table": "Annual production data",
+      "toggle": "Compare provinces",
+      "firstRequired": "Select a province above to begin.",
+      "submit": "Compare",
+      "close": "Close comparison"
+    },
+    "resetCamera": "Reset camera",
+    "export": {
+      "csv": "Download CSV"
+    }
+  },
+  "productionAnalysis": {
+    "filters": {
+      "title": "Analysis filters",
+      "reset": "Reset",
+      "primaryCrop": "Primary crop",
+      "comparisonCrop": "Comparison crop (optional)",
+      "removeComparison": "Remove comparison",
+      "geography": "Geographic scope",
+      "national": "Türkiye nationwide",
+      "yearStart": "Start year",
+      "yearEnd": "End year",
+      "periodNote_one": "{{start}}–{{end}} · {{count}}-year analysis period",
+      "periodNote_other": "{{start}}–{{end}} · {{count}}-year analysis period"
+    },
+    "results": {
+      "tonnes": "tonnes",
+      "tonnesPerYear": "tonnes / year",
+      "total": "Period total",
+      "average": "Annual average",
+      "change": "Period change",
+      "peak": "Observed peak",
+      "coverage": "Complete data coverage: {{complete}} / {{total}} years",
+      "incomplete": "Some years have incomplete coverage. Exact period totals and averages cannot be calculated. Change requires complete start and end values.",
+      "chartTitle": "Production over time",
+      "chartDescription": "Explore production trends for the selected crops.",
+      "chartMode": "Chart measurement mode",
+      "modes": {
+        "tonnes": "Production volume",
+        "index": "Production index"
+      },
+      "loading": "Loading chart...",
+      "noData": "Insufficient numeric data for this analysis.",
+      "indexNote": "Start year = 100. The index is unavailable for incomplete coverage or a zero baseline.",
+      "tonnesNote": "The chart displays reported production. Missing numeric values are not treated as zero."
+    },
+    "heatmap": {
+      "scope": "Nationwide",
+      "title": "Production intensity by province",
+      "description": "Explore production by province and year for the primary crop. This section is independent of the geographic scope filter.",
+      "export": "Download CSV",
+      "tonnes": "tonnes",
+      "search": "Search province name or code...",
+      "sortLabel": "Sort provinces",
+      "sort": {
+        "name": "By province name",
+        "production": "By reported production",
+        "coverage": "By data coverage"
+      },
+      "count": "{{visible}} / {{total}} provinces",
+      "province": "Province",
+      "total": "Reported total",
+      "coverage": "Coverage",
+      "partial": "Partial period total",
+      "noResults": "No matching provinces found.",
+      "status": {
+        "REPORTED": "Reported production",
+        "ZERO": "Zero production",
+        "MISSING": "Missing data",
+        "ABSENT": "No record"
+      },
+      "scaleNote": "Color ranges are calculated from the distribution of positive production values across the selected period. All years share the same scale.",
+      "totalNote": "* Partial totals include only years with numeric data. Coverage indicates the number of years with numeric data. The CSV contains the filtered provinces."
+    }
+  },
+  "landAnalysis": {
+    "units": {
+      "ha": "Hectares (ha)",
+      "da": "Decares (da)"
+    },
+    "filters": {
+      "title": "Analysis filters",
+      "reset": "Reset",
+      "geography": "Geographic scope",
+      "national": "Türkiye nationwide",
+      "comparison": "Comparison province",
+      "noComparison": "No comparison",
+      "yearStart": "Start year",
+      "yearEnd": "End year",
+      "unit": "Measurement unit",
+      "periodNote_one": "{{start}}–{{end}} · {{count}}-year analysis period",
+      "periodNote_other": "{{start}}–{{end}} · {{count}}-year analysis period"
+    },
+    "results": {
+      "startArea": "Starting area",
+      "endArea": "Final-year area",
+      "netChange": "Net area change",
+      "percentChange": "Period change",
+      "coverage": "Complete data coverage: {{complete}} / {{total}} years",
+      "incomplete": "Some years have incomplete coverage. Definitive area and change indicators are calculated only when the required data is complete.",
+      "trendTitle": "Agricultural land trends",
+      "trendDescription": "Explore total agricultural area and relative change over time.",
+      "chartMode": "Chart display mode",
+      "modes": {
+        "area": "Total area",
+        "index": "Area index"
+      },
+      "indexNote": "The starting year is indexed to 100. The vertical axis scales dynamically to show index changes. Values with incomplete coverage are omitted.",
+      "areaNote": "Area values use the selected measurement unit. Years with incomplete coverage appear as gaps.",
+      "annualTitle": "Annual area change",
+      "annualDescription": "Percentage change in agricultural area compared with the previous year.",
+      "annualNote": "Change is calculated only when both years have complete coverage and the previous year's area is positive."
+    },
+    "table": {
+      "title": "Annual agricultural land data",
+      "description": "Explore annual area values, changes and data coverage.",
+      "export": "Download CSV",
+      "year": "Year",
+      "area": "Area",
+      "change": "Annual change",
+      "coverage": "Province coverage",
+      "status": "Data status",
+      "complete": "Complete",
+      "incomplete": "Incomplete coverage",
+      "note": "Values with incomplete coverage represent reported area. The CSV includes both hectare and decare values."
+    },
+    "methodology": {
+      "title": "How should these data be interpreted?",
+      "description": "Agricultural area is an annual area indicator; values from different years are not added together. An increase or decrease in reported area does not establish the cause of land-use change. Data coverage indicates availability, not guaranteed accuracy."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+.container {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  box-sizing: border-box;
+  min-height: calc(100vh - var(--shell-header-height, 76px));
+  min-height: calc(100svh - var(--shell-header-height, 76px));
+  padding: var(--am-space-6);
+}
+
+.container > div {
+  width: min(100%, 420px);
+}

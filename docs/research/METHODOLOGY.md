@@ -5,11 +5,11 @@
 
 - Project: Agro Metric
 - Target version: 1.0.0
-- Document version: 0.3
+- Document version: 0.5
 - Created: 2026-12-12
-- Last updated: 2026-12-14
-- Status: ETL and initial SQL analytics implemented; remaining formulas proposed
-- Phase: Data Engineering
+- Last updated: 2026-12-21
+- Status: Core V1 analytical methods implemented; advanced indicators pending
+- Phase: V1 delivery verification
 
 ## 2. Purpose
 
@@ -816,8 +816,11 @@ as their integration key.
 
 Geometry and analytical responses are separated.
 
-The frontend choropleth classification method,
-color scale and legend remain undecided.
+The frontend implements MapLibre GL JS choropleth maps
+with quantile-based classification, explicit observation
+states and shared historical comparison scales.
+
+See section 12.5 for the implemented visualization methodology.
 
 ### Numerical precision
 
@@ -871,11 +874,11 @@ official published national totals.
 | MET-004 Calculated crop yield | Pending |
 | MET-005 Weighted regional yield | Pending |
 | MET-006 Annual percentage change | Implemented with coverage conditions |
-| MET-007 Absolute change | Pending |
+| MET-007 Absolute change | Implemented for supported frontend period summaries |
 | MET-008 Production share | Implemented |
 | MET-009 CAGR | Pending |
 | MET-010 Harvested-to-sown ratio | Pending |
-| MET-011 Arithmetic mean | Pending |
+| MET-011 Arithmetic mean | Implemented for complete production period summaries |
 | MET-012 Standard deviation | Pending |
 | MET-013 Coefficient of variation | Pending |
 | MET-014 Standardized anomaly score | Pending |
@@ -885,7 +888,7 @@ official published national totals.
 | Provincial production ranking | Implemented |
 | Province geometry retrieval | Implemented |
 | Production map data | Implemented |
-| Interactive choropleth visualization | Pending |
+| Interactive choropleth visualization | Implemented |
 
 The original methodology scope remains a research
 and development roadmap.
@@ -900,6 +903,149 @@ statistical assumptions.
 See the architecture decision records for the
 rationale and limitations of implemented methods.
 
+## 12.5 Implemented frontend analytical methods (2026-12-21)
+
+### Period production summaries
+
+For a selected crop, geographic scope and inclusive year range,
+the frontend calculates supported period summaries.
+
+Period total:
+
+    Total = sum of annual production values
+
+Arithmetic annual mean:
+
+    Mean = period total / number of requested years
+
+These summaries require complete numeric coverage and
+a complete, unique annual series.
+
+Incomplete series do not produce a complete period total
+or arithmetic annual mean.
+
+### Absolute and percentage change
+
+For comparable endpoints spanning more than one year:
+
+    Absolute change = final value - initial value
+
+    Percentage change = (final value - initial value)
+                        / initial value * 100
+
+Percentage change requires a positive initial value.
+
+Endpoint change is distinct from consecutive annual change
+and does not represent compound annual growth.
+
+### Peak production
+
+The peak identifies the highest available eligible annual
+production value in the selected period.
+
+Equal peak values use the earliest corresponding year.
+
+An observed peak in an incomplete series must not be
+interpreted as a verified peak across unavailable observations.
+
+### Indexed comparisons
+
+For a valid positive reference value:
+
+    Index = current value / reference value * 100
+
+The reference year corresponds to an index of 100.
+
+Index values describe relative change rather than absolute
+production or land area.
+
+Incomplete or invalid reference series do not produce
+a complete indexed comparison.
+
+### Agricultural land comparisons
+
+Agricultural land is a stock-like annual area measurement.
+
+Annual land areas are not summed across years as a
+cumulative land total.
+
+Supported summaries describe endpoint area, absolute change,
+percentage change and historical trends.
+
+    Hectares = decares / 10
+
+Unit conversion changes presentation, not the source value.
+
+### Choropleth classification
+
+Positive reported production values are classified using
+a quantile-based scale with up to five classes.
+
+Repeated classification boundaries are consolidated.
+
+Explicit zero, missing and absent observations retain
+distinct visual states outside positive production classes.
+
+Historical playback uses a shared classification scale
+across the selected reference period when the required
+historical responses are available.
+
+This improves temporal comparability and avoids interpreting
+independently rescaled colors as absolute production changes.
+
+Quantile classes describe relative positions within the
+selected reference distribution, not agronomic thresholds.
+
+### Three-dimensional visualization
+
+Map extrusion represents analytical production magnitude.
+
+Extrusion height is a visual encoding, not terrain elevation,
+physical crop height or an independently measured quantity.
+
+### Production heatmaps
+
+Production heatmaps compare province-year observations
+using a shared period classification scale.
+
+Missing and absent values remain visually distinct from zero.
+
+Incomplete row totals must be interpreted as reported
+subtotals rather than complete period totals.
+
+### Analytical exports
+
+Supported CSV exports retain analytical identifiers,
+reference periods, numeric values and relevant status
+or coverage fields.
+
+Exports do not impute missing numeric observations.
+
+### V1 scope clarification
+
+The implemented V1 focuses on production totals,
+production trends, rankings, geographic exploration,
+agricultural land trends and data quality communication.
+
+Calculated crop yield, weighted regional yield, CAGR,
+standard deviation, coefficient of variation, anomaly
+detection and location quotient remain future work.
+
+Their original inclusion in the research roadmap does
+not establish implementation or validation.
+
+### Remaining methodological limitations
+
+Frontend calculations use JavaScript floating-point numbers.
+
+Generated API contracts do not validate arbitrary
+runtime response payloads.
+
+Independent statistical reconciliation, geographic topology
+review and official missing-value interpretation remain open.
+
+No predictive or causal conclusions are produced.
+
 ## 17. Revision History
 
 | Version | Date | Description |
@@ -908,3 +1054,4 @@ rationale and limitations of implemented methods.
 | 0.2 | 2026-12-14 | Add implemented ETL, numeric coverage, reconciliation and repair methods |
 | 0.3 | 2026-12-14 | Record transactional COPY and implemented SQL methods |
 | 0.4 | 2026-12-15 | Document implemented analytics, coverage rules, ranking and spatial methods |
+| 0.5 | 2026-12-21 | Document frontend analytical methods, visualization and delivered V1 scope |

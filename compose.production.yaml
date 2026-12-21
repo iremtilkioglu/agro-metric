@@ -1,0 +1,120 @@
+name: agro-metric-production
+
+services:
+  database:
+    build:
+      context: ./docker/database
+
+    image: agro-metric-db:17-postgis
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Required}
+      POSTGRES_USER: ${POSTGRES_USER:?Required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+
+    volumes:
+      - production_data:/var/lib/postgresql/data
+
+    networks:
+      - database_network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    mem_limit: 1536m
+    cpus: 2.0
+    shm_size: 256m
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Required}
+      DB_HOST: database
+      DB_PORT: "5432"
+      API_DB_USER: ${API_DB_USER:?Required}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?Required}
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    networks:
+      - database_network
+      - application_network
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=7)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+      args:
+        VITE_SITE_URL: ${VITE_SITE_URL:-}
+
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8080}:8080"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    networks:
+      - application_network
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:size=64m
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    restart: unless-stopped
+
+networks:
+  database_network:
+    internal: true
+
+  application_network:
+
+volumes:
+  production_data:

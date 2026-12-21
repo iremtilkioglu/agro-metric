@@ -1,0 +1,141 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 12px;
+  border-top: 1px solid var(--am-border);
+  background: var(--am-surface);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header h3 {
+  margin: 0;
+  color: var(--am-brand);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.header p {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.year {
+  color: var(--am-brand);
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.play,
+.reset,
+.speed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background: var(--am-surface);
+  color: var(--am-brand);
+  cursor: pointer;
+}
+
+.play {
+  background: var(--am-brand);
+  color: white;
+  border-color: var(--am-brand);
+}
+
+.play:hover {
+  background: #103d2c;
+}
+
+.reset:hover {
+  background: var(--am-brand-soft);
+}
+
+.speed {
+  padding-inline: 8px;
+  font: inherit;
+  font-size: 0.8125rem;
+}
+
+.track {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.track input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--am-brand);
+  cursor: pointer;
+}
+
+.labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  color: var(--am-text-muted);
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.labels span[data-active="true"] {
+  color: var(--am-brand);
+  font-weight: 700;
+}
+
+.controls :focus-visible {
+  outline: 2px solid #2457b7;
+  outline-offset: 2px;
+}
+
+.controls :disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .track {
+    flex: 1 0 100%;
+    order: -1;
+  }
+
+  .labels span:not(:first-child):not(:last-child):not([data-active="true"]) {
+    visibility: hidden;
+  }
+
+  .speed {
+    margin-inline-start: auto;
+  }
+}

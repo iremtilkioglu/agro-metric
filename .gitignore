@@ -21,6 +21,7 @@ dist/
 .env
 .env.*
 !.env.example
+!.env.production.example
 
 # Raw and generated datasets
 data/raw/**
@@ -47,3 +48,15 @@ coverage.xml
 # Local credentials
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+secrets.json
+secrets.local.*
+
+# Playwright
+frontend/playwright-report/
+frontend/test-results/
+frontend/playwright/.cache/

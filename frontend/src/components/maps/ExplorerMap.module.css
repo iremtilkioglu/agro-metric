@@ -1,0 +1,109 @@
+.wrapper {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--am-border);
+  border-radius: var(--am-radius-panel);
+  background: #E9EEE7;
+}
+
+.map {
+  width: 100%;
+  height: clamp(460px, 65vh, 760px);
+  height: clamp(460px, 65svh, 760px);
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--am-background);
+  color: var(--am-text-muted);
+  text-align: center;
+}
+
+.attribution {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 4px 8px;
+  background: rgb(255 255 255 / 90%);
+  color: var(--am-text-muted);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 767px) {
+  .map {
+    height: 420px;
+  }
+}
+
+@media (max-width: 479px) {
+  .map {
+    height: 360px;
+  }
+}
+
+/* GIS studio canvas */
+
+@media (min-width: 1024px) {
+  .map {
+    height: clamp(
+      340px,
+      calc(100svh - 360px),
+      1000px
+    );
+  }
+}
+
+.basemapNotice {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 72px);
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background: var(--am-surface);
+  color: var(--am-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+
+.resetCamera {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--am-border);
+  border-radius: 6px;
+  background: var(--am-surface);
+  color: var(--am-brand);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.resetCamera:hover {
+  background: var(--am-brand-soft);
+}
+
+.resetCamera:focus-visible {
+  outline: 2px solid var(--am-focus);
+  outline-offset: 2px;
+}
+
+.resetCamera ~ .basemapNotice {
+  top: 64px;
+}

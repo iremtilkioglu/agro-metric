@@ -1,0 +1,61 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--am-space-4);
+  min-height: 180px;
+  padding: var(--am-space-6);
+  border: 1px solid var(--am-border);
+  border-radius: var(--am-radius-panel);
+  background: var(--am-surface);
+  color: var(--am-text-muted);
+  text-align: center;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--am-brand-soft);
+  border-top-color: var(--am-brand);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--am-space-3);
+  color: var(--am-error);
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--am-space-2);
+  min-height: var(--am-control-min);
+  padding: var(--am-space-2) var(--am-space-4);
+  border: 1px solid var(--am-brand);
+  border-radius: var(--am-radius-control);
+  background: var(--am-brand);
+  color: white;
+  transition: background var(--am-transition-fast);
+}
+
+.retry:hover {
+  background: var(--am-brand-hover);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
